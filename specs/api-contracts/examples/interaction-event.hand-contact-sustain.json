@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "event_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e03",
+  "interaction_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e04",
+  "run_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e05",
+  "session_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e01",
+  "sim_step": 1240,
+  "sim_time_s": 6.2,
+  "t_host_ns": 98765432100,
+  "source": {
+    "kind": "hand",
+    "side": "right",
+    "proxy_id": "right-palm"
+  },
+  "phase": "contact_sustain",
+  "target_body": "trunk_base",
+  "contact": {
+    "point_w_m": [
+      0.01,
+      0.0,
+      0.11
+    ],
+    "point_body_m": [
+      0.0,
+      0.0,
+      0.02
+    ],
+    "normal_w": [
+      -1,
+      0,
+      0
+    ],
+    "penetration_m": 0.0005
+  },
+  "proxy": {
+    "target_speed_mps": 0.4,
+    "coupling_force_n": [
+      -2.5,
+      0.2,
+      0.0
+    ],
+    "saturated": false,
+    "rate_limited": false
+  },
+  "estimate": {
+    "label": "ESTIMATED",
+    "method": "solver_contact_force",
+    "contact_mapping_id": "bench-v1-draft",
+    "contact_mapping_version": "0.1.0",
+    "force_on_body_w_n": [
+      2.4,
+      -0.2,
+      0.0
+    ],
+    "peak_force_n": 2.9,
+    "impulse_n_s": 0.18,
+    "duration_s": 0.08
+  },
+  "tracking": {
+    "state": "tracked",
+    "input_age_ms": 38.0,
+    "input_age_uncertainty_ms": 4.0,
+    "gap_ms": 0.0
+  }
+}

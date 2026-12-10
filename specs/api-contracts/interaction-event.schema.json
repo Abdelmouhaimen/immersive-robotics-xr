@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/interaction-event.schema.json",
+  "title": "InteractionEvent",
+  "description": "A journal record of one phase of a physical interaction between an input source and a simulated body. Every force or impulse here is the simulator's contact result under a named contact mapping: label ESTIMATED, never 'measured'. Status: PROPOSED.",
+  "type": "object",
+  "required": ["schema_version", "event_id", "run_id", "sim_step", "sim_time_s", "t_host_ns", "source", "phase"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/SemVer" },
+    "event_id": { "$ref": "common.schema.json#/$defs/Uuid" },
+    "interaction_id": { "$ref": "common.schema.json#/$defs/Uuid", "description": "Groups the events of one touch from first contact to release." },
+    "run_id": { "$ref": "common.schema.json#/$defs/Uuid" },
+    "session_id": { "$ref": "common.schema.json#/$defs/Uuid" },
+    "sim_step": { "type": "integer", "minimum": 0 },
+    "sim_time_s": { "type": "number", "minimum": 0 },
+    "t_host_ns": { "type": "integer", "minimum": 0 },
+    "source": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "$ref": "common.schema.json#/$defs/InteractionSourceKind" },
+        "side": { "$ref": "common.schema.json#/$defs/Side" },
+        "proxy_id": { "$ref": "common.schema.json#/$defs/Slug" },
+        "perturbation_id": { "$ref": "common.schema.json#/$defs/Slug", "description": "For scripted sources: the ScenarioSpec perturbation that produced this event." },
+        "object_id": { "$ref": "common.schema.json#/$defs/Slug" }
+      }
+    },
+    "phase": {
+      "description": "contact_begin / contact_sustain / contact_end describe solver contact. saturated: the coupling hit its force ceiling. disengaged_*: the proxy was detached for the stated reason. near_miss: proxy passed within the detection margin without contact.",
+      "enum": ["contact_begin", "contact_sustain", "contact_end", "saturated", "near_miss", "disengaged_tracking_lost", "disengaged_teleport", "disengaged_stale_input", "disengaged_estop", "scripted_begin", "scripted_end", "grab", "release", "spawn", "despawn"]
+    },
+    "target_body": { "type": "string" },
+    "contact": {
+      "type": "object",
+      "required": ["point_w_m", "normal_w"],
+      "additionalProperties": false,
+      "properties": {
+        "point_w_m": { "$ref": "common.schema.json#/$defs/Vec3" },
+        "point_body_m": { "$ref": "common.schema.json#/$defs/Vec3" },
+        "normal_w": { "$ref": "common.schema.json#/$defs/Vec3" },
+        "penetration_m": { "type": "number" }
+      }
+    },
+    "proxy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_pose": { "$ref": "common.schema.json#/$defs/Pose" },
+        "actual_pose": { "$ref": "common.schema.json#/$defs/Pose" },
+        "target_speed_mps": { "type": "number", "minimum": 0 },
+        "coupling_force_n": { "$ref": "common.schema.json#/$defs/Vec3" },
+        "saturated": { "type": "boolean" },
+        "rate_limited": { "type": "boolean" }
+      }
+    },
+    "estimate": {
+      "description": "Force actually applied to the robot by the simulator during this event.",
+      "type": "object",
+      "required": ["label", "method", "force_on_body_w_n"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "enum": ["ESTIMATED", "SCRIPTED_EXACT"], "description": "ESTIMATED: derived from tracked motion through a contact mapping. SCRIPTED_EXACT: a force the scenario specified and the simulator applied as specified." },
+        "method": { "enum": ["solver_contact_force", "scripted_external_force"] },
+        "contact_mapping_id": { "$ref": "common.schema.json#/$defs/Slug" },
+        "contact_mapping_version": { "$ref": "common.schema.json#/$defs/SemVer" },
+        "force_on_body_w_n": { "$ref": "common.schema.json#/$defs/Vec3" },
+        "peak_force_n": { "type": "number", "minimum": 0 },
+        "impulse_n_s": { "type": "number", "minimum": 0, "description": "Cumulative over the interaction so far." },
+        "duration_s": { "type": "number", "minimum": 0 }
+      }
+    },
+    "tracking": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": { "$ref": "common.schema.json#/$defs/TrackingState" },
+        "input_age_ms": { "type": "number", "minimum": 0, "description": "Estimated age of the newest input sample at the step it was latched." },
+        "input_age_uncertainty_ms": { "type": "number", "minimum": 0 },
+        "gap_ms": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "type": "set_body_state",
+  "seq": 3,
+  "payload": {
+    "body": "trunk_base",
+    "position_m": [
+      0,
+      0,
+      1
+    ]
+  }
+}

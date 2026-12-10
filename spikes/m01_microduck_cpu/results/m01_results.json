@@ -1,0 +1,791 @@
+{
+  "run_at_utc": "2026-11-22T01:05:33Z",
+  "environment": {
+    "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "cpu_count": 14,
+    "python": "3.12.3",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1",
+    "bam": "1.0.1"
+  },
+  "eval_scene": "scene_backlash.xml",
+  "A1_model_facts": [
+    {
+      "scene": "scene.xml",
+      "nbody": 16,
+      "njnt": 15,
+      "nu": 14,
+      "total_mass_kg": 0.7372,
+      "timestep_s": 0.005,
+      "integrator": 0,
+      "actuated_joints": [
+        "left_hip_yaw",
+        "left_hip_roll",
+        "left_hip_pitch",
+        "left_knee",
+        "left_ankle",
+        "neck_pitch",
+        "head_pitch",
+        "head_yaw",
+        "head_roll",
+        "right_hip_yaw",
+        "right_hip_roll",
+        "right_hip_pitch",
+        "right_knee",
+        "right_ankle"
+      ],
+      "passive_joints": [],
+      "sensors": [
+        "orientation",
+        "angular-velocity",
+        "imu_ang_vel",
+        "imu_lin_vel",
+        "imu_accel",
+        "root_angmom"
+      ],
+      "keyframes": [
+        "INIT",
+        "STAND",
+        "SIT",
+        "FOLD"
+      ],
+      "collision_geoms_by_body_[contype,conaffinity]": {
+        "world": [
+          [
+            1,
+            1
+          ]
+        ],
+        "trunk_base": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "hip_l": [
+          [
+            1,
+            1
+          ]
+        ],
+        "leg": [
+          [
+            1,
+            1
+          ]
+        ],
+        "ankle_left": [
+          [
+            1,
+            1
+          ]
+        ],
+        "jaw_soft": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "hip_l_2": [
+          [
+            1,
+            1
+          ]
+        ],
+        "leg_2": [
+          [
+            1,
+            1
+          ]
+        ],
+        "ankle_right": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "scene_walk.xml",
+      "nbody": 16,
+      "njnt": 15,
+      "nu": 14,
+      "total_mass_kg": 0.7372,
+      "timestep_s": 0.005,
+      "integrator": 0,
+      "actuated_joints": [
+        "left_hip_yaw",
+        "left_hip_roll",
+        "left_hip_pitch",
+        "left_knee",
+        "left_ankle",
+        "neck_pitch",
+        "head_pitch",
+        "head_yaw",
+        "head_roll",
+        "right_hip_yaw",
+        "right_hip_roll",
+        "right_hip_pitch",
+        "right_knee",
+        "right_ankle"
+      ],
+      "passive_joints": [],
+      "sensors": [
+        "orientation",
+        "angular-velocity",
+        "imu_ang_vel",
+        "imu_lin_vel",
+        "imu_accel",
+        "root_angmom"
+      ],
+      "keyframes": [
+        "INIT",
+        "STAND",
+        "SIT",
+        "FOLD"
+      ],
+      "collision_geoms_by_body_[contype,conaffinity]": {
+        "world": [
+          [
+            1,
+            1
+          ]
+        ],
+        "trunk_base": [
+          [
+            2,
+            2
+          ]
+        ],
+        "leg": [
+          [
+            2,
+            2
+          ]
+        ],
+        "ankle_left": [
+          [
+            1,
+            1
+          ]
+        ],
+        "leg_2": [
+          [
+            2,
+            2
+          ]
+        ],
+        "ankle_right": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "scene_backlash.xml",
+      "nbody": 16,
+      "njnt": 29,
+      "nu": 14,
+      "total_mass_kg": 0.7372,
+      "timestep_s": 0.005,
+      "integrator": 0,
+      "actuated_joints": [
+        "left_hip_yaw",
+        "left_hip_roll",
+        "left_hip_pitch",
+        "left_knee",
+        "left_ankle",
+        "neck_pitch",
+        "head_pitch",
+        "head_yaw",
+        "head_roll",
+        "right_hip_yaw",
+        "right_hip_roll",
+        "right_hip_pitch",
+        "right_knee",
+        "right_ankle"
+      ],
+      "passive_joints": [
+        "passive_left_hip_yaw_backlash",
+        "passive_left_hip_roll_backlash",
+        "passive_left_hip_pitch_backlash",
+        "passive_left_knee_backlash",
+        "passive_left_ankle_backlash",
+        "passive_neck_pitch_backlash",
+        "passive_head_pitch_backlash",
+        "passive_head_yaw_backlash",
+        "passive_head_roll_backlash",
+        "passive_right_hip_yaw_backlash",
+        "passive_right_hip_roll_backlash",
+        "passive_right_hip_pitch_backlash",
+        "passive_right_knee_backlash",
+        "passive_right_ankle_backlash"
+      ],
+      "sensors": [
+        "orientation",
+        "angular-velocity",
+        "imu_ang_vel",
+        "imu_lin_vel",
+        "imu_accel",
+        "root_angmom"
+      ],
+      "keyframes": [
+        "INIT",
+        "STAND",
+        "SIT",
+        "FOLD"
+      ],
+      "collision_geoms_by_body_[contype,conaffinity]": {
+        "world": [
+          [
+            1,
+            1
+          ]
+        ],
+        "trunk_base": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "hip_l": [
+          [
+            1,
+            1
+          ]
+        ],
+        "leg": [
+          [
+            1,
+            1
+          ]
+        ],
+        "ankle_left": [
+          [
+            1,
+            1
+          ]
+        ],
+        "jaw_soft": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "hip_l_2": [
+          [
+            1,
+            1
+          ]
+        ],
+        "leg_2": [
+          [
+            1,
+            1
+          ]
+        ],
+        "ankle_right": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "A3_adapter_vs_reference": {
+    "control_steps": 500,
+    "max_abs_obs_diff": 3.8743019104003906e-07,
+    "max_abs_action_diff": 3.8743019104003906e-07,
+    "pass_threshold": 1e-05,
+    "pass": true,
+    "builder_final_digest_ours": "sha256:98a95c222941aa0ff70ad0ce8046e574eeaeab2be91ef2f84d0fb3a1e55e0783",
+    "builder_final_digest_upstream": "sha256:98a95c222941aa0ff70ad0ce8046e574eeaeab2be91ef2f84d0fb3a1e55e0783",
+    "builder_equivalent": true
+  },
+  "A2_A7_walking": [
+    {
+      "policy": "velstand",
+      "actuator": "bam",
+      "scene": "scene_backlash.xml",
+      "command": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "sim_s": 20.0,
+      "fell": false,
+      "fell_at_s": null,
+      "max_tilt_deg": 3.34,
+      "min_base_z_m": 0.1126,
+      "steady_forward_mps": 0.0812,
+      "steady_lateral_mps": 0.0047,
+      "steady_yaw_rate_radps": 0.0203,
+      "distance_m": 1.59,
+      "wall_s": 0.496,
+      "real_time_factor": 40.3
+    },
+    {
+      "policy": "velstand",
+      "actuator": "native",
+      "scene": "scene_backlash.xml",
+      "command": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "sim_s": 20.0,
+      "fell": false,
+      "fell_at_s": null,
+      "max_tilt_deg": 3.21,
+      "min_base_z_m": 0.1128,
+      "steady_forward_mps": 0.1055,
+      "steady_lateral_mps": 0.002,
+      "steady_yaw_rate_radps": -0.011,
+      "distance_m": 2.07,
+      "wall_s": 0.207,
+      "real_time_factor": 96.7
+    },
+    {
+      "policy": "velstand_665ae4eb",
+      "actuator": "bam",
+      "scene": "scene_backlash.xml",
+      "command": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "sim_s": 20.0,
+      "fell": false,
+      "fell_at_s": null,
+      "max_tilt_deg": 3.96,
+      "min_base_z_m": 0.1124,
+      "steady_forward_mps": 0.0809,
+      "steady_lateral_mps": 0.0012,
+      "steady_yaw_rate_radps": -0.0872,
+      "distance_m": 1.355,
+      "wall_s": 0.448,
+      "real_time_factor": 44.6
+    },
+    {
+      "policy": "velstand_665ae4eb",
+      "actuator": "native",
+      "scene": "scene_backlash.xml",
+      "command": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "sim_s": 20.0,
+      "fell": false,
+      "fell_at_s": null,
+      "max_tilt_deg": 3.08,
+      "min_base_z_m": 0.1121,
+      "steady_forward_mps": 0.0996,
+      "steady_lateral_mps": -0.0052,
+      "steady_yaw_rate_radps": -0.0345,
+      "distance_m": 1.958,
+      "wall_s": 0.209,
+      "real_time_factor": 95.8
+    },
+    {
+      "policy": "alpha_walking",
+      "actuator": "bam",
+      "scene": "scene_backlash.xml",
+      "command": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "sim_s": 20.0,
+      "fell": false,
+      "fell_at_s": null,
+      "max_tilt_deg": 3.6,
+      "min_base_z_m": 0.1135,
+      "steady_forward_mps": 0.0849,
+      "steady_lateral_mps": 0.0088,
+      "steady_yaw_rate_radps": -0.0306,
+      "distance_m": 1.628,
+      "wall_s": 0.447,
+      "real_time_factor": 44.8
+    },
+    {
+      "policy": "alpha_walking",
+      "actuator": "native",
+      "scene": "scene_backlash.xml",
+      "command": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "sim_s": 20.0,
+      "fell": false,
+      "fell_at_s": null,
+      "max_tilt_deg": 3.07,
+      "min_base_z_m": 0.1136,
+      "steady_forward_mps": 0.1104,
+      "steady_lateral_mps": 0.0067,
+      "steady_yaw_rate_radps": -0.0049,
+      "distance_m": 2.158,
+      "wall_s": 0.252,
+      "real_time_factor": 79.3
+    }
+  ],
+  "A2_standing_zero_command": {
+    "policy": "velstand",
+    "actuator": "bam",
+    "scene": "scene_backlash.xml",
+    "command": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sim_s": 20.0,
+    "fell": false,
+    "fell_at_s": null,
+    "max_tilt_deg": 2.61,
+    "min_base_z_m": 0.1136,
+    "steady_forward_mps": -0.0001,
+    "steady_lateral_mps": 0.0001,
+    "steady_yaw_rate_radps": -0.005,
+    "distance_m": 0.003,
+    "wall_s": 0.528,
+    "real_time_factor": 37.9
+  },
+  "A2_plain_scene_for_comparison": {
+    "policy": "velstand",
+    "actuator": "bam",
+    "scene": "scene.xml",
+    "command": [
+      0.2,
+      0.0,
+      0.0
+    ],
+    "sim_s": 20.0,
+    "fell": false,
+    "fell_at_s": null,
+    "max_tilt_deg": 1.99,
+    "min_base_z_m": 0.1139,
+    "steady_forward_mps": 0.0,
+    "steady_lateral_mps": 0.0,
+    "steady_yaw_rate_radps": -0.0001,
+    "distance_m": 0.01,
+    "wall_s": 0.404,
+    "real_time_factor": 49.5
+  },
+  "A4_determinism": {
+    "digest_process_1": "sha256:0e53d504a0638b10962390a8e561c30302f65dd2b0ccbfcbaf03346a8a92fa52",
+    "digest_process_2": "sha256:0e53d504a0638b10962390a8e561c30302f65dd2b0ccbfcbaf03346a8a92fa52",
+    "identical": true,
+    "note": "20 s walk with a 3 N lateral pulse, two separate processes"
+  },
+  "push_sweep": {
+    "policy": "velstand",
+    "command": [
+      0.2,
+      0,
+      0
+    ],
+    "episode_s": 6.0,
+    "push": "world-frame force at trunk CoM, horizontal, perpendicular to heading, 0.2 s, start 2.5-3.5 s",
+    "seeds_vary": [
+      "initial yaw",
+      "push start time (gait phase)"
+    ],
+    "rollouts": 320,
+    "workers": 12,
+    "wall_s": 14.48,
+    "rollouts_per_s": 22.1,
+    "results": [
+      {
+        "force_n": 1,
+        "direction": "from_right_pushing_left",
+        "duration_s": 0.2,
+        "impulse_n_s": 0.2,
+        "trials": 16,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.194
+        ]
+      },
+      {
+        "force_n": 1,
+        "direction": "from_left_pushing_right",
+        "duration_s": 0.2,
+        "impulse_n_s": 0.2,
+        "trials": 16,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.194
+        ]
+      },
+      {
+        "force_n": 2,
+        "direction": "from_right_pushing_left",
+        "duration_s": 0.2,
+        "impulse_n_s": 0.4,
+        "trials": 16,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.194
+        ]
+      },
+      {
+        "force_n": 2,
+        "direction": "from_left_pushing_right",
+        "duration_s": 0.2,
+        "impulse_n_s": 0.4,
+        "trials": 16,
+        "falls": 6,
+        "fall_rate": 0.375,
+        "wilson95": [
+          0.185,
+          0.614
+        ]
+      },
+      {
+        "force_n": 3,
+        "direction": "from_right_pushing_left",
+        "duration_s": 0.2,
+        "impulse_n_s": 0.6,
+        "trials": 16,
+        "falls": 10,
+        "fall_rate": 0.625,
+        "wilson95": [
+          0.386,
+          0.815
+        ]
+      },
+      {
+        "force_n": 3,
+        "direction": "from_left_pushing_right",
+        "duration_s": 0.2,
+        "impulse_n_s": 0.6,
+        "trials": 16,
+        "falls": 12,
+        "fall_rate": 0.75,
+        "wilson95": [
+          0.505,
+          0.898
+        ]
+      },
+      {
+        "force_n": 4,
+        "direction": "from_right_pushing_left",
+        "duration_s": 0.2,
+        "impulse_n_s": 0.8,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      },
+      {
+        "force_n": 4,
+        "direction": "from_left_pushing_right",
+        "duration_s": 0.2,
+        "impulse_n_s": 0.8,
+        "trials": 16,
+        "falls": 14,
+        "fall_rate": 0.875,
+        "wilson95": [
+          0.64,
+          0.965
+        ]
+      },
+      {
+        "force_n": 5,
+        "direction": "from_right_pushing_left",
+        "duration_s": 0.2,
+        "impulse_n_s": 1.0,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      },
+      {
+        "force_n": 5,
+        "direction": "from_left_pushing_right",
+        "duration_s": 0.2,
+        "impulse_n_s": 1.0,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      },
+      {
+        "force_n": 6,
+        "direction": "from_right_pushing_left",
+        "duration_s": 0.2,
+        "impulse_n_s": 1.2,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      },
+      {
+        "force_n": 6,
+        "direction": "from_left_pushing_right",
+        "duration_s": 0.2,
+        "impulse_n_s": 1.2,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      },
+      {
+        "force_n": 8,
+        "direction": "from_right_pushing_left",
+        "duration_s": 0.2,
+        "impulse_n_s": 1.6,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      },
+      {
+        "force_n": 8,
+        "direction": "from_left_pushing_right",
+        "duration_s": 0.2,
+        "impulse_n_s": 1.6,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      },
+      {
+        "force_n": 10,
+        "direction": "from_right_pushing_left",
+        "duration_s": 0.2,
+        "impulse_n_s": 2.0,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      },
+      {
+        "force_n": 10,
+        "direction": "from_left_pushing_right",
+        "duration_s": 0.2,
+        "impulse_n_s": 2.0,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      },
+      {
+        "force_n": 12,
+        "direction": "from_right_pushing_left",
+        "duration_s": 0.2,
+        "impulse_n_s": 2.4,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      },
+      {
+        "force_n": 12,
+        "direction": "from_left_pushing_right",
+        "duration_s": 0.2,
+        "impulse_n_s": 2.4,
+        "trials": 16,
+        "falls": 15,
+        "fall_rate": 0.938,
+        "wilson95": [
+          0.717,
+          0.989
+        ]
+      },
+      {
+        "force_n": 15,
+        "direction": "from_right_pushing_left",
+        "duration_s": 0.2,
+        "impulse_n_s": 3.0,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      },
+      {
+        "force_n": 15,
+        "direction": "from_left_pushing_right",
+        "duration_s": 0.2,
+        "impulse_n_s": 3.0,
+        "trials": 16,
+        "falls": 16,
+        "fall_rate": 1.0,
+        "wilson95": [
+          0.806,
+          1.0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "backpack",
+  "generated_by": {
+    "author_kind": "human",
+    "author_id": "architect",
+    "created_at": "2026-11-22T00:00:00Z"
+  },
+  "robot": {
+    "robot_model_id": "microduck",
+    "policy_id": "velstand",
+    "task": "walk",
+    "command": {
+      "forward_mps": 0.2,
+      "lateral_mps": 0.0,
+      "yaw_rate_radps": 0.0
+    }
+  },
+  "title": "Backpack on the trunk",
+  "intent_text": "Strap a 200 gram backpack on its back, slightly behind the centre.",
+  "environment": {
+    "ground": {
+      "friction_mu": 1.0
+    }
+  },
+  "perturbations": [
+    {
+      "id": "backpack",
+      "type": "payload",
+      "body": "trunk_base",
+      "mass_kg": 0.2,
+      "offset_body_m": [
+        -0.02,
+        0.0,
+        0.03
+      ]
+    }
+  ],
+  "duration_s": 15.0,
+  "randomization": {
+    "initial_yaw_rad_range": [
+      -3.1416,
+      3.1416
+    ]
+  },
+  "outcome": {
+    "stop_on_fall": false
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/xr-input-sample.schema.json",
+  "title": "XRInputSample",
+  "description": "One sample of head, hand and controller tracking, already converted to simulation world frame W by the client frame adapter. Poses are tracking estimates; nothing here is a force. Status: PROPOSED.",
+  "type": "object",
+  "required": ["schema_version", "session_id", "seq", "t_xr_ms", "calibration_id", "head", "left", "right", "consent"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/SemVer" },
+    "session_id": { "$ref": "common.schema.json#/$defs/Uuid" },
+    "seq": { "type": "integer", "minimum": 0, "description": "Monotonic per session; gaps reveal dropped samples." },
+    "t_xr_ms": { "type": "number", "minimum": 0 },
+    "t_host_ns": { "type": "integer", "minimum": 0, "description": "Stamped by the host on receipt; absent on the wire from the client." },
+    "latched_sim_step": { "type": "integer", "minimum": 0, "description": "Stamped by the host: the step at which this sample took effect. Absent if the sample was discarded." },
+    "calibration_id": { "$ref": "common.schema.json#/$defs/Uuid", "description": "Identifies the T_W_X in force when this sample was converted." },
+    "source_device": { "enum": ["quest3", "desktop_emulator", "desktop_pointer", "replay"] },
+    "head": {
+      "type": "object",
+      "required": ["tracking", "pose"],
+      "additionalProperties": false,
+      "properties": {
+        "tracking": { "$ref": "common.schema.json#/$defs/TrackingState" },
+        "pose": { "oneOf": [ { "$ref": "common.schema.json#/$defs/Pose" }, { "type": "null" } ] }
+      }
+    },
+    "left": { "$ref": "#/$defs/SideInput" },
+    "right": { "$ref": "#/$defs/SideInput" },
+    "consent": {
+      "description": "Capture consent in force when the sample was taken. Samples are used for live interaction regardless; they are stored in a dataset only if capture is true.",
+      "type": "object",
+      "required": ["capture"],
+      "additionalProperties": false,
+      "properties": { "capture": { "type": "boolean" } }
+    }
+  },
+  "$defs": {
+    "SideInput": {
+      "type": "object",
+      "required": ["mode"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["none", "hand", "controller"] },
+        "hand": { "$ref": "#/$defs/HandInput" },
+        "controller": { "$ref": "#/$defs/ControllerInput" }
+      }
+    },
+    "HandInput": {
+      "description": "Joints in WebXR Hand Input order (wrist first, 25 joints). A joint with no pose this sample is null in both arrays.",
+      "type": "object",
+      "required": ["tracking", "joint_positions_m", "joint_orientations_wxyz"],
+      "additionalProperties": false,
+      "properties": {
+        "tracking": { "$ref": "common.schema.json#/$defs/TrackingState" },
+        "joint_positions_m": {
+          "type": "array", "minItems": 25, "maxItems": 25,
+          "items": { "oneOf": [ { "$ref": "common.schema.json#/$defs/Vec3" }, { "type": "null" } ] }
+        },
+        "joint_orientations_wxyz": {
+          "type": "array", "minItems": 25, "maxItems": 25,
+          "items": { "oneOf": [ { "$ref": "common.schema.json#/$defs/QuatWxyz" }, { "type": "null" } ] }
+        },
+        "joint_radii_m": {
+          "type": "array", "minItems": 25, "maxItems": 25,
+          "items": { "oneOf": [ { "type": "number", "minimum": 0 }, { "type": "null" } ] }
+        },
+        "pinch": { "type": "boolean", "description": "Client-detected pinch (select) state." }
+      }
+    },
+    "ControllerInput": {
+      "type": "object",
+      "required": ["tracking", "grip"],
+      "additionalProperties": false,
+      "properties": {
+        "tracking": { "$ref": "common.schema.json#/$defs/TrackingState" },
+        "grip": { "oneOf": [ { "$ref": "common.schema.json#/$defs/Pose" }, { "type": "null" } ] },
+        "aim": { "oneOf": [ { "$ref": "common.schema.json#/$defs/Pose" }, { "type": "null" } ] },
+        "velocity": { "$ref": "common.schema.json#/$defs/Twist", "description": "Only when the runtime reports it; never synthesised by the client." },
+        "buttons": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "maxItems": 16 },
+        "axes": { "type": "array", "items": { "type": "number", "minimum": -1, "maximum": 1 }, "maxItems": 8 }
+      }
+    }
+  }
+}

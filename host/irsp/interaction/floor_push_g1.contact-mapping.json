@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "contact_mapping_id": "floor-push-g1",
+  "version": "1.0.0",
+  "method": "virtual_coupled_proxy",
+  "description": "Live bench (M-21) for a 32 kg humanoid standing on the floor. Same method as bench-push@1.2.0 (ADR-0005): one proxy per side (index fingertip or controller tip), a gravity-compensated body pulled toward its tracked target by a spring-damper clamped at 80 N; touches only push-target boxes measured from the robot's visual meshes. Forces ESTIMATED. Ceiling scaled to the robot: PLACEHOLDER, not calibrated against a real hand.",
+  "proxies": [
+    {
+      "proxy_id": "left-hand-tip",
+      "source": "hand",
+      "attach_to": "left index-finger-tip joint",
+      "shape": "sphere",
+      "size_m": [
+        0.012
+      ],
+      "mass_kg": 0.3,
+      "friction_mu": 0.8
+    },
+    {
+      "proxy_id": "right-hand-tip",
+      "source": "hand",
+      "attach_to": "right index-finger-tip joint",
+      "shape": "sphere",
+      "size_m": [
+        0.012
+      ],
+      "mass_kg": 0.3,
+      "friction_mu": 0.8
+    },
+    {
+      "proxy_id": "left-controller-tip",
+      "source": "controller",
+      "attach_to": "left target-ray (aim) origin",
+      "shape": "sphere",
+      "size_m": [
+        0.02
+      ],
+      "mass_kg": 0.3,
+      "friction_mu": 0.8
+    },
+    {
+      "proxy_id": "right-controller-tip",
+      "source": "controller",
+      "attach_to": "right target-ray (aim) origin",
+      "shape": "sphere",
+      "size_m": [
+        0.02
+      ],
+      "mass_kg": 0.3,
+      "friction_mu": 0.8
+    }
+  ],
+  "coupling": {
+    "stiffness_n_per_m": 1500.0,
+    "damping_n_s_per_m": 40.0,
+    "max_force_n": 80.0
+  },
+  "safety": {
+    "max_target_speed_mps": 1.0,
+    "rate_limit_zone_m": 0.15,
+    "free_space_target_speed_mps": 3.0,
+    "near_miss_distance_m": 0.01,
+    "teleport_distance_m": 0.25,
+    "tracking_loss_hold_s": 0.15,
+    "stale_input_s": 0.25
+  },
+  "calibration": {
+    "status": "UNCALIBRATED",
+    "evidence": "tests/unit/test_robots.py (ceiling, identity); placeholder scaling, M-21"
+  },
+  "grasp": {
+    "stiffness_n_per_m": 200,
+    "damping_n_s_per_m": 6,
+    "max_force_n": 5,
+    "rotational_damping_n_m_s": 0.002
+  }
+}

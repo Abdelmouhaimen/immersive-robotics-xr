@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "type": "hello",
+  "seq": 0,
+  "payload": {
+    "client_kind": "test_harness",
+    "client_version": "0.0.0-example",
+    "protocol_versions": [
+      1
+    ],
+    "role": "participant",
+    "capabilities": [
+      "controllers",
+      "desktop_pointer"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "policy_id": "alpha_walking",
+  "display_name": "Earlier walking policy (run 441tzs6d @ 3750)",
+  "robot_model_id": "microduck",
+  "format": "onnx",
+  "file": "policies/236d1835/alpha_walking.onnx",
+  "digest": "sha256:e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+  "origin": {
+    "kind": "upstream_pretrained",
+    "source": {
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies",
+      "revision": "236d1835b03ac7b45d962efbf2fe3a6940206112",
+      "license_spdx": "Apache-2.0",
+      "retrieved_at": "2026-11-22T01:10:41Z"
+    }
+  },
+  "control_hz": 50.0,
+  "observation": {
+    "total_dim": 61,
+    "history_length": 1,
+    "channels": [
+      {
+        "name": "base_ang_vel",
+        "dim": 3,
+        "unit": "rad/s"
+      },
+      {
+        "name": "projected_gravity",
+        "dim": 3,
+        "unit": "unit vector"
+      },
+      {
+        "name": "joint_pos",
+        "dim": 14,
+        "unit": "rad rel. default",
+        "joint_order": [
+          "left_hip_yaw",
+          "left_hip_roll",
+          "left_hip_pitch",
+          "left_knee",
+          "left_ankle",
+          "neck_pitch",
+          "head_pitch",
+          "head_yaw",
+          "head_roll",
+          "right_hip_yaw",
+          "right_hip_roll",
+          "right_hip_pitch",
+          "right_knee",
+          "right_ankle"
+        ]
+      },
+      {
+        "name": "joint_vel",
+        "dim": 14,
+        "unit": "rad/s",
+        "joint_order": [
+          "left_hip_yaw",
+          "left_hip_roll",
+          "left_hip_pitch",
+          "left_knee",
+          "left_ankle",
+          "neck_pitch",
+          "head_pitch",
+          "head_yaw",
+          "head_roll",
+          "right_hip_yaw",
+          "right_hip_roll",
+          "right_hip_pitch",
+          "right_knee",
+          "right_ankle"
+        ]
+      },
+      {
+        "name": "actions",
+        "dim": 14,
+        "unit": "policy output"
+      },
+      {
+        "name": "command",
+        "dim": 13,
+        "unit": "twist(3) head(4) body(6)"
+      }
+    ],
+    "normalizer": "embedded_in_model"
+  },
+  "action": {
+    "dim": 14,
+    "kind": "joint_position_offset",
+    "joint_order": [
+      "left_hip_yaw",
+      "left_hip_roll",
+      "left_hip_pitch",
+      "left_knee",
+      "left_ankle",
+      "neck_pitch",
+      "head_pitch",
+      "head_yaw",
+      "head_roll",
+      "right_hip_yaw",
+      "right_hip_roll",
+      "right_hip_pitch",
+      "right_knee",
+      "right_ankle"
+    ],
+    "scale": 1.0,
+    "default_joint_pos_rad": [
+      0.0,
+      -0.08730000257492065,
+      -0.4578999876976013,
+      -0.004900000058114529,
+      0.453000009059906,
+      0.3490999937057495,
+      0.3490999937057495,
+      0.0,
+      0.0,
+      0.0,
+      0.08730000257492065,
+      0.4578999876976013,
+      0.004900000058114529,
+      -0.453000009059906
+    ]
+  },
+  "io_verification": {
+    "status": "MATCHES_UPSTREAM_REFERENCE",
+    "evidence": ".sdd/changes/CHG-20261122-m01-microduck-cpu/evidence.md (A-3, velstand)"
+  }
+}

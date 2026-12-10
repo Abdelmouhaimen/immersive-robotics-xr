@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/motion-capture-session.schema.json",
+  "title": "MotionCaptureSession",
+  "description": "FUTURE (M-13). Manifest of an opt-in recording of head pose, hand joints, controllers and simulation events. Describes what the sensors actually provide: head POSE, not facial expression or eye gaze. Status: PROPOSED, DEFERRED.",
+  "type": "object",
+  "required": ["schema_version", "capture_id", "created_at", "consent", "device", "calibration", "streams", "retention"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/SemVer" },
+    "capture_id": { "$ref": "common.schema.json#/$defs/Uuid" },
+    "session_id": { "$ref": "common.schema.json#/$defs/Uuid" },
+    "run_ids": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Uuid" }, "uniqueItems": true },
+    "created_at": { "$ref": "common.schema.json#/$defs/Timestamp" },
+    "consent": {
+      "type": "object",
+      "required": ["granted_at", "scopes", "subject_ref", "notice_version"],
+      "additionalProperties": false,
+      "properties": {
+        "granted_at": { "$ref": "common.schema.json#/$defs/Timestamp" },
+        "scopes": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "enum": ["head_pose", "hand_joints", "controller_pose", "sim_events", "passthrough_video", "audio"] }
+        },
+        "subject_ref": { "type": "string", "description": "Pseudonymous reference. Never a name or email." },
+        "notice_version": { "type": "string" },
+        "withdrawn_at": { "$ref": "common.schema.json#/$defs/Timestamp" }
+      }
+    },
+    "device": {
+      "type": "object",
+      "required": ["kind", "client"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["quest3", "desktop_emulator"] },
+        "client": { "type": "string" },
+        "os_version": { "type": "string" }
+      }
+    },
+    "calibration": {
+      "description": "Frame information needed to interpret the poses.",
+      "type": "object",
+      "required": ["frame", "t_w_x_history"],
+      "additionalProperties": false,
+      "properties": {
+        "frame": { "const": "W" },
+        "interaction_scale": { "type": "number", "exclusiveMinimum": 0 },
+        "t_w_x_history": { "type": "string", "description": "Relative path to the list of calibration_changed events." }
+      }
+    },
+    "streams": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "scope", "file", "format", "sample_count", "nominal_rate_hz", "measured_rate_hz", "time_base", "gap_mask"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "$ref": "common.schema.json#/$defs/Slug" },
+          "scope": { "enum": ["head_pose", "hand_joints", "controller_pose", "sim_events", "passthrough_video", "audio"] },
+          "file": { "type": "string" },
+          "digest": { "$ref": "common.schema.json#/$defs/Digest" },
+          "format": { "type": "string" },
+          "sample_count": { "type": "integer", "minimum": 0 },
+          "nominal_rate_hz": { "type": "number", "minimum": 0 },
+          "measured_rate_hz": { "type": "number", "minimum": 0 },
+          "time_base": { "enum": ["t_xr_ms", "t_host_ns", "sim_step"] },
+          "gap_mask": { "type": "string", "description": "Relative path to the per-sample validity mask." },
+          "missing_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+          "sync_note": { "type": "string", "description": "How this stream is aligned to the others and with what uncertainty." }
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "required": ["storage", "delete_after"],
+      "additionalProperties": false,
+      "properties": {
+        "storage": { "enum": ["local_only"] },
+        "delete_after": { "oneOf": [ { "$ref": "common.schema.json#/$defs/Timestamp" }, { "const": "manual" } ] },
+        "export_license": { "type": "string" }
+      }
+    },
+    "retargeting_notice": {
+      "const": "Raw human motion. Not robot actions. Using it to train a robot requires embodiment-specific retargeting that this dataset does not include."
+    }
+  }
+}

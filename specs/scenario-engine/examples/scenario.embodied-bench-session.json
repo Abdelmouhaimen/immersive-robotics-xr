@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "embodied-bench-session",
+  "title": "Bench session: push the walking robot by hand or controller",
+  "intent_text": "Let Microduck walk slowly in place on the bench so I can push it with my hands and the controller.",
+  "generated_by": {
+    "author_kind": "human",
+    "created_at": "2026-11-11T12:05:00Z"
+  },
+  "robot": {
+    "robot_model_id": "microduck",
+    "task": "walk",
+    "command": {
+      "forward_mps": 0.0,
+      "lateral_mps": 0.0,
+      "yaw_rate_radps": 0.0
+    }
+  },
+  "environment": {
+    "ground": {
+      "friction_mu": 1.0
+    }
+  },
+  "perturbations": [],
+  "embodied": {
+    "enabled": true,
+    "allowed_sources": [
+      "hand",
+      "controller",
+      "desktop_pointer"
+    ],
+    "contact_mapping_id": "bench-default"
+  },
+  "duration_s": 120.0,
+  "outcome": {
+    "stop_on_fall": false
+  }
+}

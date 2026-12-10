@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "session_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e01",
+  "seq": 1201,
+  "t_xr_ms": 15234.5,
+  "source_device": "quest3",
+  "head": {
+    "tracking": "tracked",
+    "pose": {
+      "position_m": [
+        0,
+        -0.6,
+        1.5
+      ],
+      "orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "left": {
+    "mode": "none"
+  },
+  "right": {
+    "mode": "controller",
+    "controller": {
+      "tracking": "tracked",
+      "grip": {
+        "position_m": [
+          0.2,
+          0.1,
+          1.0
+        ],
+        "orientation_wxyz": [
+          0.7071,
+          0,
+          0.7071,
+          0
+        ]
+      },
+      "aim": {
+        "position_m": [
+          0.2,
+          0.1,
+          1.0
+        ],
+        "orientation_wxyz": [
+          0.7071,
+          0,
+          0.7071,
+          0
+        ]
+      },
+      "buttons": [
+        0.0,
+        1.0
+      ],
+      "axes": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "consent": {
+    "capture": false
+  }
+}

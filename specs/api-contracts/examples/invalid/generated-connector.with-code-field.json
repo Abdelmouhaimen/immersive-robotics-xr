@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "connector_id": "sim-panel-example",
+  "created_at": "2026-11-11T12:00:00Z",
+  "generated_by": {
+    "author_kind": "template",
+    "author_id": "template-author/0.0.0",
+    "created_at": "2026-11-11T12:00:00Z"
+  },
+  "target": {
+    "kind": "sim_object",
+    "driver_id": "sim-object-driver",
+    "driver_version": "0.1.0"
+  },
+  "bindings": [
+    {
+      "input": {
+        "kind": "spatial_slider",
+        "side": "right",
+        "label": "Ground friction"
+      },
+      "action": {
+        "action_id": "set-ground-friction",
+        "mapping": {
+          "input_range": [
+            0,
+            1
+          ],
+          "output_range": [
+            0.2,
+            1.5
+          ],
+          "curve": "linear"
+        }
+      }
+    }
+  ],
+  "limits": {
+    "max_rate_hz": 10,
+    "watchdog_timeout_s": 1.0,
+    "output_clamps": {
+      "set-ground-friction": [
+        0.2,
+        1.5
+      ]
+    }
+  },
+  "state": "proposed",
+  "code": "os.system('rm -rf /')"
+}

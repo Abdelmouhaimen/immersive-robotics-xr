@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/training-job.schema.json",
+  "title": "TrainingJob",
+  "description": "FUTURE (M-15/M-16). Record of one genuine training run. A policy may be described as trained or improved only if a TrainingJob with status 'completed' exists, its output digest differs from its parent digest, and a promotion decision is recorded. Status: PROPOSED, DEFERRED. No training capability exists.",
+  "type": "object",
+  "required": ["schema_version", "training_job_id", "created_at", "status", "algorithm", "code", "environment", "compute", "inputs", "seeds"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/SemVer" },
+    "training_job_id": { "$ref": "common.schema.json#/$defs/Uuid" },
+    "created_at": { "$ref": "common.schema.json#/$defs/Timestamp" },
+    "finished_at": { "$ref": "common.schema.json#/$defs/Timestamp" },
+    "status": { "enum": ["queued", "running", "completed", "failed", "cancelled"] },
+    "algorithm": { "enum": ["ppo"] },
+    "code": {
+      "type": "object",
+      "required": ["git_revision", "git_dirty", "framework"],
+      "additionalProperties": false,
+      "properties": {
+        "git_revision": { "type": "string" },
+        "git_dirty": { "type": "boolean" },
+        "framework": { "type": "string", "description": "Training framework and version." },
+        "upstream": { "$ref": "common.schema.json#/$defs/SourceRef" }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["robot_model_id", "model_digest", "reward_config_digest", "perturbation_distribution_digest"],
+      "additionalProperties": false,
+      "properties": {
+        "robot_model_id": { "$ref": "common.schema.json#/$defs/Slug" },
+        "model_digest": { "$ref": "common.schema.json#/$defs/Digest" },
+        "reward_config_digest": { "$ref": "common.schema.json#/$defs/Digest" },
+        "perturbation_distribution_digest": { "$ref": "common.schema.json#/$defs/Digest" }
+      }
+    },
+    "compute": {
+      "type": "object",
+      "required": ["location", "os", "device"],
+      "additionalProperties": false,
+      "properties": {
+        "location": { "enum": ["local", "remote_approved"] },
+        "os": { "type": "string" },
+        "device": { "type": "string", "description": "CPU or GPU model actually used." },
+        "num_envs": { "type": "integer", "minimum": 1 },
+        "wall_time_s": { "type": "number", "minimum": 0 }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["parent_policy_id", "parent_policy_digest", "training_scenario_digests"],
+      "additionalProperties": false,
+      "properties": {
+        "parent_policy_id": { "$ref": "common.schema.json#/$defs/Slug" },
+        "parent_policy_digest": { "$ref": "common.schema.json#/$defs/Digest" },
+        "training_scenario_digests": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Digest" }, "uniqueItems": true },
+        "held_out_suite_digest": { "$ref": "common.schema.json#/$defs/Digest", "description": "Recorded so leakage can be checked: none of these scenarios may appear in training_scenario_digests." }
+      }
+    },
+    "seeds": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 1 },
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "env_steps": { "type": "integer", "minimum": 0 },
+        "checkpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["env_steps", "digest"],
+            "additionalProperties": false,
+            "properties": {
+              "env_steps": { "type": "integer", "minimum": 0 },
+              "digest": { "$ref": "common.schema.json#/$defs/Digest" }
+            }
+          }
+        },
+        "log": { "type": "string" }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["policy_id", "policy_digest"],
+      "additionalProperties": false,
+      "properties": {
+        "policy_id": { "$ref": "common.schema.json#/$defs/Slug" },
+        "policy_digest": { "$ref": "common.schema.json#/$defs/Digest" }
+      }
+    },
+    "promotion": {
+      "type": "object",
+      "required": ["decision", "target_report_id", "regression_report_id", "held_out_report_id", "decided_by"],
+      "additionalProperties": false,
+      "properties": {
+        "decision": { "enum": ["promoted", "rejected"] },
+        "target_report_id": { "$ref": "common.schema.json#/$defs/Uuid" },
+        "regression_report_id": { "$ref": "common.schema.json#/$defs/Uuid" },
+        "held_out_report_id": { "$ref": "common.schema.json#/$defs/Uuid" },
+        "decided_by": { "enum": ["human"] },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

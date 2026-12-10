@@ -1,0 +1,52 @@
+# Local environments and data
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+Library/
+Temp/
+Logs/
+UserSettings/
+.vscode/
+.idea/
+# VR/robotics personal and experiment assets
+runs/
+checkpoints/
+*.onnx
+*.pt
+*.pth
+*.npz
+*.mp4
+*.mov
+*.avi
+capture/
+datasets/private/
+# Secrets and machine specifics
+*.key
+*.pem
+local.settings.json
+# Third-party code kept locally for study only (never committed; see inspiration/README.md)
+inspiration/*/
+# Third-party robot assets and policies, fetched at pinned revisions (never committed; see ADR-0012)
+assets/upstream/
+.venv/
+.uv-cache/
+client/node_modules/
+client/dist/
+.local/
+
+# Not for the public repository
+# - film project: personal recordings (phone clip, headset cast), generated media and renders
+video/
+# - third-party text: study notes on an unlicensed project and transcripts of other people's demo videos (kept locally)
+docs/references/nemesis-study/
+docs/references/USER_PROVIDED_DEMO_TRANSCRIPTS.md
+# - local tool output
+MUJOCO_LOG.TXT
+.pytest_cache/
+.claude/settings.local.json

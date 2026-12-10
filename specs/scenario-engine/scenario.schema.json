@@ -1,0 +1,503 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/scenario.schema.json",
+  "title": "ScenarioSpec",
+  "description": "Declarative, bounded description of one physics test. It is data, never code. Authors (human, template, LLM) produce it; only the scenario compiler turns it into a MuJoCo model and schedule. Status: PROPOSED.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scenario_id",
+    "title",
+    "generated_by",
+    "robot",
+    "environment",
+    "duration_s"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/SemVer"
+    },
+    "scenario_id": {
+      "$ref": "common.schema.json#/$defs/Slug"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "intent_text": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "The original natural-language request, verbatim. Informational only; never parsed by the runtime."
+    },
+    "generated_by": {
+      "$ref": "common.schema.json#/$defs/GeneratedBy"
+    },
+    "assumed_defaults": {
+      "description": "Every value the author filled in that the user did not state, so the review UI can show it.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "JSON pointer into this document."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300
+          }
+        }
+      }
+    },
+    "robot": {
+      "type": "object",
+      "required": [
+        "robot_model_id",
+        "task"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "robot_model_id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
+        "policy_id": {
+          "$ref": "common.schema.json#/$defs/Slug",
+          "description": "Optional. When absent the run binds a policy explicitly."
+        },
+        "task": {
+          "enum": [
+            "stand",
+            "walk"
+          ]
+        },
+        "reset_pose": {
+          "$ref": "common.schema.json#/$defs/Slug",
+          "default": "default"
+        },
+        "command": {
+          "$ref": "#/$defs/VelocityCommand"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "ground"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "gravity_mps2": {
+          "$ref": "common.schema.json#/$defs/Vec3",
+          "default": [
+            0,
+            0,
+            -9.81
+          ]
+        },
+        "ground": {
+          "type": "object",
+          "required": [
+            "friction_mu"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "friction_mu": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 3
+            },
+            "slope_pitch_rad": {
+              "type": "number",
+              "minimum": -0.6,
+              "maximum": 0.6,
+              "default": 0
+            },
+            "slope_roll_rad": {
+              "type": "number",
+              "minimum": -0.6,
+              "maximum": 0.6,
+              "default": 0
+            }
+          }
+        },
+        "objects": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/ObjectSpec"
+          }
+        },
+        "terrain": {
+          "description": "A route of terrain segments laid out along the robot's START heading from its start position (Nemesis 'course', Microduck-scaled). Geometry is added to the MuJoCo model as boxes.",
+          "type": "object",
+          "required": [
+            "segments"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "start_ahead_m": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "default": 0.4
+            },
+            "segments": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "$ref": "#/$defs/TerrainSegment"
+              }
+            }
+          }
+        }
+      }
+    },
+    "perturbations": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "perturbation.schema.json"
+      }
+    },
+    "embodied": {
+      "description": "Whether a person may disturb the robot live, and under which contact mapping.",
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "allowed_sources": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "hand",
+              "controller",
+              "desktop_pointer"
+            ]
+          }
+        },
+        "contact_mapping_id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        }
+      }
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 600
+    },
+    "randomization": {
+      "description": "What the seed is allowed to vary. An empty object means the seed changes nothing but policy/sensor noise streams.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "initial_yaw_rad_range": {
+          "$ref": "#/$defs/Range"
+        },
+        "ground_friction_mu_range": {
+          "$ref": "#/$defs/Range"
+        },
+        "perturbation_start_jitter_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    },
+    "outcome": {
+      "description": "Which detector profile decides fall/recovery. Defaults to the robot's profile.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fall_detector_id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
+        "stop_on_fall": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "validation": {
+      "description": "Written only by the scenario compiler. An author-supplied value is discarded.",
+      "type": "object",
+      "required": [
+        "status",
+        "compiler_version",
+        "bounds_profile_digest",
+        "spec_digest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "valid",
+            "rejected"
+          ]
+        },
+        "compiler_version": {
+          "type": "string"
+        },
+        "bounds_profile_digest": {
+          "$ref": "common.schema.json#/$defs/Digest"
+        },
+        "spec_digest": {
+          "$ref": "common.schema.json#/$defs/Digest",
+          "description": "Digest of the canonical serialisation of this spec without the validation block."
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "severity",
+              "code",
+              "path",
+              "message"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "severity": {
+                "enum": [
+                  "error",
+                  "warning",
+                  "info"
+                ]
+              },
+              "code": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "number"
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "Range": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "VelocityCommand": {
+      "description": "Commanded base velocity in the robot heading frame.",
+      "type": "object",
+      "required": [
+        "forward_mps",
+        "lateral_mps",
+        "yaw_rate_radps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "forward_mps": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "lateral_mps": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "yaw_rate_radps": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 10
+        }
+      }
+    },
+    "ObjectSpec": {
+      "description": "A primitive physics object. Only these shapes exist; there is no mesh or script field.",
+      "type": "object",
+      "required": [
+        "id",
+        "shape",
+        "size_m",
+        "mass_kg",
+        "placement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
+        "shape": {
+          "enum": [
+            "sphere",
+            "box",
+            "capsule",
+            "cylinder"
+          ]
+        },
+        "size_m": {
+          "description": "sphere: [radius]. box: [half_x, half_y, half_z]. capsule/cylinder: [radius, half_length].",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 5
+          }
+        },
+        "mass_kg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "friction_mu": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 3,
+          "default": 1.0
+        },
+        "dynamic": {
+          "type": "boolean",
+          "default": true
+        },
+        "rgba": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "placement": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "pose"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "world"
+                },
+                "pose": {
+                  "$ref": "common.schema.json#/$defs/Pose"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "side"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "in_hand"
+                },
+                "side": {
+                  "$ref": "common.schema.json#/$defs/Side"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "TerrainSegment": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "stairs_up",
+            "stairs_down",
+            "curb",
+            "ramp_up",
+            "flat",
+            "ice",
+            "wet"
+          ]
+        },
+        "gap_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 0,
+          "description": "flat floor before this segment"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "height_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5,
+          "description": "riser or curb height"
+        },
+        "depth_m": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 2,
+          "description": "tread depth (stairs) or length (curb top, flat, ice, wet)"
+        },
+        "angle_deg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 45
+        },
+        "length_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 4
+        },
+        "friction_mu": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 3
+        },
+        "width_m": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 4,
+          "default": 1.2
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "irsp-suite/1",
+  "suite_id": "nominal",
+  "role": "nominal_sanity",
+  "title": "Nominal walking (0.2 m/s, flat, 20 s)",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "scenarios": [
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "nominal-walk-20s",
+      "title": "Nominal walk 20 s",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [],
+      "duration_s": 20.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ]
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:0afe32c94de78ecdfb4ff6e292ac822a13f2f17c81bb450e899bbee97454b7f2",
+        "messages": []
+      }
+    }
+  ],
+  "digest": "sha256:8a5c86f118bd583b52d1ce9494538372c0b82eaec50e05a463023367bb63d6ca"
+}

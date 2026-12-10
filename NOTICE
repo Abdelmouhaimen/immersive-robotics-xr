@@ -1,0 +1,21 @@
+Immersive Robotics Simulation Platform (working name)
+Copyright 2026 the project's contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains no third-party robot models, meshes, policies or training code. `scripts/fetch_assets.py`
+and `scripts/setup_training.py` download them at pinned revisions, check their SHA-256 digests and keep them in
+`assets/upstream/`, which is never committed. They stay under their own licences:
+
+- Microduck simulation code, MJCF and policies (pollen-robotics/microduck_rl): Apache-2.0.
+- Microduck STL meshes: © Pollen Robotics, CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike).
+  Anything that shows or redistributes them (screenshots, videos, bundles) inherits those terms.
+- Unitree G1 model and pre-trained policy (unitreerobotics/unitree_rl_gym): BSD-3-Clause.
+- Unitree Go2 model (MuJoCo Menagerie): BSD-3-Clause. Go2 policies (Helpforce-AI/policy-crosscheck): Apache-2.0.
+- BAM actuator models (Rhoban/bam): Apache-2.0.
+
+Optional remote services, used only when you put your own keys in `.env`: OpenAI (scenario authoring, vision) and
+Deepgram (speech-to-text, text-to-speech).
+
+Independent project. Not affiliated with Meta, Pollen Robotics, Hugging Face, Unitree or the authors of the projects
+that inspired it.

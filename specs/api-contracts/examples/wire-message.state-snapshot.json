@@ -1,0 +1,41 @@
+{
+  "v": 1,
+  "type": "state_snapshot",
+  "seq": 5001,
+  "t_host_ns": 98765432100,
+  "payload": {
+    "run_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e05",
+    "sim_step": 1240,
+    "sim_time_s": 6.2,
+    "data_mode": "MOCK",
+    "body_positions_m": [
+      [
+        0,
+        0,
+        0.117
+      ],
+      [
+        0.02,
+        0,
+        0.05
+      ]
+    ],
+    "body_orientations_wxyz": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "robot_status": "stable",
+    "real_time_factor": 1.0,
+    "last_input_seq": 1201
+  }
+}

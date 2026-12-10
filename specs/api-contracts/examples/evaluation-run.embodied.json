@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e07",
+  "kind": "embodied",
+  "created_at": "2026-11-11T12:00:00Z",
+  "scenario": {
+    "scenario_id": "side-push-low-friction",
+    "spec_digest": "sha256:3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d"
+  },
+  "robot_model": {
+    "robot_model_id": "microduck-draft",
+    "model_digest": "sha256:1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b"
+  },
+  "policy": {
+    "policy_id": "velstand",
+    "digest": "sha256:2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c",
+    "origin_kind": "upstream_pretrained"
+  },
+  "seed": 7,
+  "runtime": {
+    "app_version": "0.0.0-example",
+    "git_revision": "0000000",
+    "git_dirty": false,
+    "os": "Ubuntu 24.04 x86_64",
+    "cpu": "example",
+    "gpu": "none",
+    "python": "3.12",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4"
+  },
+  "timing": {
+    "physics_timestep_s": 0.005,
+    "control_decimation": 4,
+    "steps_executed": 2000,
+    "pacing": "real_time",
+    "real_time_factor_mean": 1.0,
+    "real_time_factor_min": 0.98,
+    "overrun_step_count": 0
+  },
+  "disturbance_sources": {
+    "scripted_count": 0,
+    "embodied_interaction_count": 1,
+    "embodied_peak_force_n": 2.9,
+    "embodied_total_impulse_n_s": 0.18
+  },
+  "outcome": {
+    "status": "completed",
+    "fell": false,
+    "recovered": true,
+    "recovery_time_s": 0.8,
+    "max_tilt_rad": 0.31,
+    "min_base_height_m": 0.1,
+    "survived_s": 10.0,
+    "fall_detector_id": "microduck-upstream-draft"
+  },
+  "artifacts": {
+    "journal": "runs/example/journal.jsonl",
+    "final_state_digest": "sha256:4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e",
+    "replay_verified": "not_checked"
+  },
+  "evidence_labels": [
+    "ESTIMATED",
+    "MOCK",
+    "UNVERIFIED"
+  ],
+  "session_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e01",
+  "contact_mapping": {
+    "contact_mapping_id": "bench-v1-draft",
+    "version": "0.1.0"
+  },
+  "xr_quality": {
+    "source_device": "desktop_emulator",
+    "input_rate_hz_mean": 72.0,
+    "dropped_input_count": 3,
+    "tracking_gap_count": 1,
+    "tracking_gap_max_ms": 120.0,
+    "input_age_ms_p50": 35.0,
+    "input_age_ms_p95": 62.0,
+    "clock_offset_uncertainty_ms": 4.0,
+    "saturated_step_count": 0
+  }
+}

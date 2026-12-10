@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/evaluation-run.schema.json",
+  "title": "EvaluationRun",
+  "description": "Manifest of one simulated trial: exactly what was run, with what, and what happened. Written by the host at the end of every run, including aborted ones. Status: PROPOSED.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "kind",
+    "created_at",
+    "scenario",
+    "robot_model",
+    "policy",
+    "seed",
+    "runtime",
+    "timing",
+    "outcome",
+    "artifacts",
+    "disturbance_sources",
+    "evidence_labels"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/SemVer"
+    },
+    "run_id": {
+      "$ref": "common.schema.json#/$defs/Uuid"
+    },
+    "kind": {
+      "description": "scripted: no live input. embodied: live human input was latched. replay: re-execution of a prior run's journal.",
+      "enum": [
+        "scripted",
+        "embodied",
+        "replay"
+      ]
+    },
+    "parent_run_id": {
+      "$ref": "common.schema.json#/$defs/Uuid",
+      "description": "Required for replay."
+    },
+    "suite_id": {
+      "$ref": "common.schema.json#/$defs/Slug"
+    },
+    "trial_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "session_id": {
+      "$ref": "common.schema.json#/$defs/Uuid"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/Timestamp"
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "scenario_id",
+        "spec_digest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
+        "spec_digest": {
+          "$ref": "common.schema.json#/$defs/Digest"
+        }
+      }
+    },
+    "robot_model": {
+      "type": "object",
+      "required": [
+        "robot_model_id",
+        "model_digest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "robot_model_id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
+        "model_digest": {
+          "$ref": "common.schema.json#/$defs/Digest"
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "policy_id",
+        "digest",
+        "origin_kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "policy_id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
+        "digest": {
+          "$ref": "common.schema.json#/$defs/Digest"
+        },
+        "origin_kind": {
+          "enum": [
+            "upstream_pretrained",
+            "trained_here"
+          ]
+        }
+      }
+    },
+    "contact_mapping": {
+      "type": "object",
+      "required": [
+        "contact_mapping_id",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contact_mapping_id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/SemVer"
+        }
+      }
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "runtime": {
+      "$ref": "common.schema.json#/$defs/RuntimeInfo"
+    },
+    "timing": {
+      "type": "object",
+      "required": [
+        "physics_timestep_s",
+        "control_decimation",
+        "steps_executed",
+        "pacing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "physics_timestep_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "control_decimation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "steps_executed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pacing": {
+          "enum": [
+            "real_time",
+            "as_fast_as_possible"
+          ]
+        },
+        "real_time_factor_mean": {
+          "type": "number",
+          "minimum": 0
+        },
+        "real_time_factor_min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "overrun_step_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Steps that finished later than their real-time deadline."
+        }
+      }
+    },
+    "disturbance_sources": {
+      "description": "Which kinds of disturbance acted in this run. Scripted and embodied disturbances are always reported separately.",
+      "type": "object",
+      "required": [
+        "scripted_count",
+        "embodied_interaction_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scripted_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "embodied_interaction_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "embodied_peak_force_n": {
+          "type": "number",
+          "minimum": 0,
+          "description": "ESTIMATED."
+        },
+        "embodied_total_impulse_n_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "ESTIMATED."
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "required": [
+        "status",
+        "fell"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "completed",
+            "stopped_on_fall",
+            "aborted",
+            "error"
+          ]
+        },
+        "abort_reason": {
+          "type": "string"
+        },
+        "fell": {
+          "type": "boolean"
+        },
+        "fall_sim_time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fall_cause": {
+          "enum": [
+            "tilt",
+            "base_height",
+            "illegal_contact",
+            "non_finite_state"
+          ]
+        },
+        "recovered": {
+          "type": "boolean",
+          "description": "True when a disturbance exceeded the disturbed threshold and the robot returned to stable without falling."
+        },
+        "recovery_time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_tilt_rad": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_base_height_m": {
+          "type": "number"
+        },
+        "survived_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "velocity_tracking_rmse_mps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fall_detector_id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
+        "knockdowns": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of times the fall criteria were met for the confirm time (a robot that gets up can be knocked down more than once)."
+        },
+        "got_up": {
+          "type": "boolean",
+          "description": "After at least one knockdown, the recovery criteria held for recovery_stable_time_s."
+        },
+        "get_up_time_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Time from the first knockdown to the first step of the recovered interval."
+        },
+        "time_down_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total simulated time spent knocked down."
+        },
+        "upright_at_end": {
+          "type": "boolean",
+          "description": "Recovery criteria hold at the final step."
+        },
+        "robustness_score": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Never knocked down: 1 - max_tilt/max_tilt_limit, clipped to [0,1] (margin to the fall threshold). Knocked down: -1 + t_first_fall/T (earlier fall = worse). Same form as the reference design's score, without its velocity-tracking term (Microduck under-tracks systematically, M-01 finding 2)."
+        },
+        "progress_m": {
+          "type": "number",
+          "description": "Distance travelled along the robot's START heading (metres)."
+        },
+        "route_length_m": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Distance from the start to the end of the terrain course, when the scenario has one."
+        },
+        "route_completed": {
+          "type": "boolean",
+          "description": "The robot passed the end of the course (progress >= route_length_m) at some point."
+        }
+      },
+      "description": "'fell' means knocked down at least once (fall criteria held for confirm_time_s). Robots whose policy gets back up (Microduck, M-01 finding 4) also report got_up / upright_at_end."
+    },
+    "xr_quality": {
+      "description": "Present for embodied runs. Makes tracking loss and latency visible next to the result.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_device": {
+          "enum": [
+            "quest3",
+            "desktop_emulator",
+            "desktop_pointer",
+            "replay"
+          ]
+        },
+        "input_rate_hz_mean": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dropped_input_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tracking_gap_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tracking_gap_max_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "input_age_ms_p50": {
+          "type": "number",
+          "minimum": 0
+        },
+        "input_age_ms_p95": {
+          "type": "number",
+          "minimum": 0
+        },
+        "clock_offset_uncertainty_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "saturated_step_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": [
+        "journal",
+        "final_state_digest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "journal": {
+          "type": "string",
+          "description": "Relative path to the append-only event journal (JSON Lines)."
+        },
+        "trace": {
+          "type": "string",
+          "description": "Relative path to the state trace."
+        },
+        "final_state_digest": {
+          "$ref": "common.schema.json#/$defs/Digest",
+          "description": "Digest of qpos, qvel, act and time at the last step; the replay check compares this."
+        },
+        "replay_verified": {
+          "enum": [
+            "not_checked",
+            "bitwise_match",
+            "within_tolerance",
+            "mismatch"
+          ]
+        }
+      }
+    },
+    "evidence_labels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/EvidenceLabel"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "replay"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "parent_run_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "embodied"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "contact_mapping",
+          "xr_quality",
+          "session_id"
+        ]
+      }
+    }
+  ]
+}

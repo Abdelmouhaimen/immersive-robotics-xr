@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/wire-message.schema.json",
+  "title": "WireMessage",
+  "description": "Envelope for every message between the host and a client (headset, desktop viewer, future native client). The protocol is client-agnostic (ADR-0002, ADR-0004). Payloads are defined here for the message types needed by M-02 to M-05; the remaining types (scene_description, time_sync_*, interaction_feedback, scenario_*, calibration_changed, consent_changed, run_status) are accepted as objects until the milestone that introduces them defines their payload in a minor version. Status: PROPOSED.",
+  "type": "object",
+  "required": [
+    "v",
+    "type",
+    "seq",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1,
+      "description": "Protocol major version."
+    },
+    "type": {
+      "enum": [
+        "hello",
+        "welcome",
+        "error",
+        "time_sync_request",
+        "time_sync_response",
+        "scene_description",
+        "state_snapshot",
+        "xr_input",
+        "calibration_changed",
+        "interaction_feedback",
+        "scenario_request",
+        "scenario_proposal",
+        "scenario_decision",
+        "run_control",
+        "run_status",
+        "estop",
+        "consent_changed"
+      ]
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "t_host_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "hello"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/Hello"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "welcome"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/Welcome"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "error"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/Error"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "state_snapshot"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/StateSnapshot"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "xr_input"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "xr-input-sample.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "run_control"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/RunControl"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "scenario_decision"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/ScenarioDecision"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "estop"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/Estop"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "Hello": {
+      "type": "object",
+      "required": [
+        "client_kind",
+        "client_version",
+        "protocol_versions",
+        "capabilities"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "client_kind": {
+          "enum": [
+            "quest_browser",
+            "desktop_browser",
+            "native",
+            "test_harness"
+          ]
+        },
+        "client_version": {
+          "type": "string"
+        },
+        "user_agent": {
+          "type": "string"
+        },
+        "protocol_versions": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1
+        },
+        "role": {
+          "enum": [
+            "participant",
+            "observer"
+          ],
+          "default": "participant"
+        },
+        "capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "hands",
+              "controllers",
+              "passthrough",
+              "desktop_pointer",
+              "microphone",
+              "haptics"
+            ]
+          }
+        },
+        "pairing_token": {
+          "type": "string",
+          "description": "Short-lived token shown by the host; required for non-loopback connections."
+        }
+      }
+    },
+    "Welcome": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "protocol_version",
+        "host_version",
+        "state_rate_hz",
+        "data_mode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "$ref": "common.schema.json#/$defs/Uuid"
+        },
+        "protocol_version": {
+          "type": "integer"
+        },
+        "host_version": {
+          "type": "string"
+        },
+        "state_rate_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "data_mode": {
+          "description": "What the client is looking at, shown permanently in the UI.",
+          "enum": [
+            "LIVE_SIMULATION",
+            "REPLAY",
+            "MOCK"
+          ]
+        },
+        "role": {
+          "enum": [
+            "participant",
+            "observer"
+          ],
+          "description": "Role granted by the host."
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "fatal": {
+          "type": "boolean",
+          "default": false
+        },
+        "in_reply_to_seq": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "StateSnapshot": {
+      "description": "Authoritative body poses in W at one simulation step. Bodies are listed in the order given by the preceding scene_description.",
+      "type": "object",
+      "required": [
+        "run_id",
+        "sim_step",
+        "sim_time_s",
+        "data_mode",
+        "body_positions_m",
+        "body_orientations_wxyz"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "$ref": "common.schema.json#/$defs/Uuid"
+        },
+        "sim_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sim_time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "data_mode": {
+          "enum": [
+            "LIVE_SIMULATION",
+            "REPLAY",
+            "MOCK"
+          ]
+        },
+        "body_positions_m": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Vec3"
+          }
+        },
+        "body_orientations_wxyz": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/QuatWxyz"
+          }
+        },
+        "robot_status": {
+          "enum": [
+            "stable",
+            "disturbed",
+            "fallen"
+          ]
+        },
+        "real_time_factor": {
+          "type": "number",
+          "minimum": 0
+        },
+        "last_input_seq": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Newest xr_input seq latched by this step; lets the client measure round-trip latency."
+        }
+      }
+    },
+    "RunControl": {
+      "type": "object",
+      "required": [
+        "command"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "enum": [
+            "start",
+            "pause",
+            "resume",
+            "reset",
+            "stop",
+            "start_replay"
+          ]
+        },
+        "scenario_id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "replay_of_run_id": {
+          "$ref": "common.schema.json#/$defs/Uuid"
+        }
+      }
+    },
+    "ScenarioDecision": {
+      "type": "object",
+      "required": [
+        "spec_digest",
+        "decision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "spec_digest": {
+          "$ref": "common.schema.json#/$defs/Digest"
+        },
+        "decision": {
+          "enum": [
+            "accept",
+            "reject"
+          ]
+        }
+      }
+    },
+    "Estop": {
+      "description": "Immediately disengages every embodied proxy and pauses the run. Always honoured, from any participant.",
+      "type": "object",
+      "required": [
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "user_gesture",
+            "user_button",
+            "host_operator",
+            "client_disconnect",
+            "watchdog"
+          ]
+        }
+      }
+    }
+  }
+}

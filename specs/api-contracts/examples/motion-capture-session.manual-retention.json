@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "capture_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e30",
+  "session_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e01",
+  "run_ids": [
+    "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e07"
+  ],
+  "created_at": "2026-11-11T12:00:00Z",
+  "consent": {
+    "granted_at": "2026-11-11T12:00:00Z",
+    "scopes": [
+      "head_pose",
+      "hand_joints",
+      "sim_events"
+    ],
+    "subject_ref": "subject-001",
+    "notice_version": "draft-0"
+  },
+  "device": {
+    "kind": "desktop_emulator",
+    "client": "example client"
+  },
+  "calibration": {
+    "frame": "W",
+    "interaction_scale": 1.0,
+    "t_w_x_history": "captures/example/calibration.jsonl"
+  },
+  "streams": [
+    {
+      "name": "head",
+      "scope": "head_pose",
+      "file": "captures/example/head.jsonl",
+      "format": "jsonl",
+      "sample_count": 0,
+      "nominal_rate_hz": 72,
+      "measured_rate_hz": 0,
+      "time_base": "t_xr_ms",
+      "gap_mask": "captures/example/head.mask",
+      "missing_fraction": 0,
+      "sync_note": "Illustrative only; no capture exists."
+    }
+  ],
+  "retention": {
+    "storage": "local_only",
+    "delete_after": "manual"
+  },
+  "retargeting_notice": "Raw human motion. Not robot actions. Using it to train a robot requires embodiment-specific retargeting that this dataset does not include."
+}

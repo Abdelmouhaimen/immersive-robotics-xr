@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "side-push-low-friction",
+  "title": "Walk on a slippery floor, push from the right",
+  "intent_text": "Walk Microduck forward on low-friction ground. Push it from the right with 3 newtons after two seconds. Tell me whether it recovered.",
+  "generated_by": {
+    "author_kind": "template",
+    "author_id": "template-author/0.1.0",
+    "created_at": "2026-11-11T12:00:00Z"
+  },
+  "assumed_defaults": [
+    {
+      "path": "/environment/ground/friction_mu",
+      "reason": "\"low-friction\" was not given a number; 0.3 is the template's value for that phrase."
+    },
+    {
+      "path": "/robot/command/forward_mps",
+      "reason": "\"walk forward\" was not given a speed; 0.2 m/s is the template default."
+    },
+    {
+      "path": "/perturbations/0/duration_s",
+      "reason": "Push duration was not stated; 0.2 s is the template default."
+    },
+    {
+      "path": "/duration_s",
+      "reason": "Run length was not stated; 10 s is the template default."
+    }
+  ],
+  "robot": {
+    "robot_model_id": "microduck",
+    "task": "walk",
+    "reset_pose": "default",
+    "command": {
+      "forward_mps": 0.2,
+      "lateral_mps": 0.0,
+      "yaw_rate_radps": 0.0
+    }
+  },
+  "environment": {
+    "gravity_mps2": [
+      0,
+      0,
+      -9.81
+    ],
+    "ground": {
+      "friction_mu": 0.3,
+      "slope_pitch_rad": 0,
+      "slope_roll_rad": 0
+    }
+  },
+  "perturbations": [
+    {
+      "id": "push-from-right",
+      "type": "force_pulse",
+      "label": "3 N push from the robot's right side",
+      "body": "trunk_base",
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "direction_frame": "robot_heading",
+      "magnitude_n": 3.0,
+      "start_s": 2.0,
+      "duration_s": 0.2,
+      "shape": "rectangular"
+    }
+  ],
+  "embodied": {
+    "enabled": false
+  },
+  "duration_s": 10.0,
+  "randomization": {},
+  "outcome": {
+    "stop_on_fall": true
+  },
+  "validation": {
+    "status": "valid",
+    "compiler_version": "0.0.0-example",
+    "bounds_profile_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "spec_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "messages": [
+      {
+        "severity": "info",
+        "code": "SCN-I-OUT-OF-TRAINING-RANGE",
+        "path": "/environment/ground/friction_mu",
+        "message": "Ground friction 0.3 is inside the robot's allowed range but below the range the upstream policy was trained on (0.7-1.3).",
+        "value": 0.3,
+        "limit": 0.7
+      }
+    ]
+  }
+}

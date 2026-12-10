@@ -1,0 +1,354 @@
+{
+  "schema": "irsp-suite/1",
+  "suite_id": "held_out",
+  "role": "held_out",
+  "title": "Held-out suite: 6 scenarios never used for training",
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+  ],
+  "scenarios": [
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "ho-wet-behind-6",
+      "title": "Wet floor (mu 0.5) + 6 N from behind",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 0.5
+        }
+      },
+      "perturbations": [
+        {
+          "id": "push",
+          "type": "force_pulse",
+          "label": "push from the behind",
+          "body": "trunk_base",
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "direction_frame": "robot_heading",
+          "magnitude_n": 6,
+          "start_s": 3.0,
+          "duration_s": 0.2
+        }
+      ],
+      "duration_s": 8.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ],
+        "perturbation_start_jitter_s": 0.5
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:910cee418ec0f782d3fe11b93b8f98a5535dd17922312f76ec5b279a6335e8f1",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "ho-heavy-pack",
+      "title": "300 g backpack",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "bp",
+          "type": "payload",
+          "body": "trunk_base",
+          "mass_kg": 0.3,
+          "offset_body_m": [
+            0.0,
+            0.0,
+            0.04
+          ]
+        }
+      ],
+      "duration_s": 12.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ]
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:06aabfd55dff97481198c5e5e5ea8cbfde7f3cad2da41ae237564cfbdf0920a3",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "ho-downhill",
+      "title": "Downhill 0.15 rad",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0,
+          "slope_pitch_rad": -0.15
+        }
+      },
+      "perturbations": [],
+      "duration_s": 12.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ]
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:bc33ae7b5da04db4b8fa17c9c13b830fa78788319f520172bdc8ec51e06703cd",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "ho-slick",
+      "title": "Slick floor mu 0.2",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 0.2
+        }
+      },
+      "perturbations": [],
+      "duration_s": 12.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ]
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:0945b28e859285be88250228107655e0202d9d6b598bcc50faef9a5b75b65335",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "ho-double-push",
+      "title": "Two 4 N pushes, left then right",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "p1",
+          "type": "force_pulse",
+          "label": "push from the left",
+          "body": "trunk_base",
+          "direction": [
+            0,
+            -1,
+            0
+          ],
+          "direction_frame": "robot_heading",
+          "magnitude_n": 4,
+          "start_s": 3.0,
+          "duration_s": 0.2
+        },
+        {
+          "id": "p2",
+          "type": "force_pulse",
+          "label": "push from the right",
+          "body": "trunk_base",
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "direction_frame": "robot_heading",
+          "magnitude_n": 4,
+          "start_s": 5.0,
+          "duration_s": 0.2
+        }
+      ],
+      "duration_s": 10.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ],
+        "perturbation_start_jitter_s": 0.5
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:aeb79119b9952bca1a73b3ea7e5a68d331bbb0f3fadd0cfbff0c2556beaf6029",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "ho-noisy-gyro",
+      "title": "Gyro noise 0.15 + motors 75 %",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "n",
+          "type": "sensor_noise",
+          "channel": "base_ang_vel",
+          "std": 0.15
+        },
+        {
+          "id": "m",
+          "type": "actuator_scale",
+          "actuators": [
+            "all"
+          ],
+          "strength_scale": 0.75
+        }
+      ],
+      "duration_s": 12.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ]
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:ca7639a4d28afaa1f823b6b5c5702adaf904d732f172ba77e2bcf9ca77e0c449",
+        "messages": []
+      }
+    }
+  ],
+  "digest": "sha256:4c41fbe10cd1fbd33a12f1bad7fc48d6c4895c1982b90c809d4f2bc19e4ce919"
+}

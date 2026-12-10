@@ -1,0 +1,434 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/robot-model.schema.json",
+  "title": "RobotModel",
+  "description": "Manifest that binds a robot's simulation assets, timing, frames, safe bounds and fall-detector defaults. One manifest per supported robot. Status: PROPOSED.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "robot_model_id",
+    "display_name",
+    "source",
+    "mjcf_entry",
+    "assets",
+    "model_digest",
+    "frames",
+    "timing",
+    "joints",
+    "actuators",
+    "reset_poses",
+    "physical",
+    "collision",
+    "bounds_profile",
+    "fall_detector"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/SemVer"
+    },
+    "robot_model_id": {
+      "$ref": "common.schema.json#/$defs/Slug"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "source": {
+      "$ref": "common.schema.json#/$defs/SourceRef"
+    },
+    "mjcf_entry": {
+      "type": "string",
+      "description": "Path of the root MJCF file relative to the asset directory."
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "digest"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "digest": {
+            "$ref": "common.schema.json#/$defs/Digest"
+          }
+        }
+      }
+    },
+    "model_digest": {
+      "$ref": "common.schema.json#/$defs/Digest",
+      "description": "Digest over the sorted asset digests; identifies the exact model."
+    },
+    "local_modifications": {
+      "description": "Any change made to upstream assets (for example added collision geoms). Empty means byte-identical to upstream.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "frames": {
+      "type": "object",
+      "required": [
+        "root_body",
+        "forward_axis",
+        "up_axis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "root_body": {
+          "type": "string"
+        },
+        "forward_axis": {
+          "enum": [
+            "+x",
+            "-x",
+            "+y",
+            "-y"
+          ]
+        },
+        "up_axis": {
+          "const": "+z"
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "required": [
+        "physics_timestep_s",
+        "control_decimation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "physics_timestep_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.02
+        },
+        "control_decimation": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Physics steps per policy step."
+        }
+      }
+    },
+    "joints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "range_rad"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "range_rad": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "actuators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "joint",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "joint": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "position",
+              "velocity",
+              "torque"
+            ]
+          },
+          "force_limit_nm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "sensors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reset_poses": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "enum": [
+              "mjcf_keyframe",
+              "explicit_qpos"
+            ]
+          },
+          "keyframe": {
+            "type": "string"
+          },
+          "qpos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "physical": {
+      "type": "object",
+      "required": [
+        "total_mass_kg",
+        "nominal_base_height_m"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total_mass_kg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "nominal_base_height_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "measured_from": {
+          "type": "string",
+          "description": "How these numbers were obtained, e.g. computed from the compiled model."
+        }
+      }
+    },
+    "collision": {
+      "type": "object",
+      "required": [
+        "pushable_bodies"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pushable_bodies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "foot_bodies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "bounds_profile": {
+      "description": "Robot-specific limits the scenario compiler enforces. Scaled to this robot's mass and size; a value outside is rejected with an explanation.",
+      "type": "object",
+      "required": [
+        "max_external_force_n",
+        "max_impulse_n_s",
+        "ground_friction_mu_range",
+        "max_payload_kg",
+        "max_slope_rad",
+        "max_command"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_external_force_n": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_impulse_n_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ground_friction_mu_range": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "max_payload_kg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_slope_rad": {
+          "type": "number",
+          "minimum": 0
+        },
+        "gravity_magnitude_range_mps2": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "max_command": {
+          "$ref": "scenario.schema.json#/$defs/VelocityCommand"
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "fall_detector": {
+      "description": "Default fall/recovery detector parameters. Definitions in specs/evaluation/requirements.md.",
+      "type": "object",
+      "required": [
+        "fall_detector_id",
+        "max_tilt_rad",
+        "min_base_height_m",
+        "illegal_contact_bodies",
+        "confirm_time_s",
+        "recovery_stable_time_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fall_detector_id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
+        "max_tilt_rad": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min_base_height_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "illegal_contact_bodies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "confirm_time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "recovery_stable_time_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "recovery_tilt_rad": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "threshold_source": {
+          "type": "string",
+          "description": "Where each threshold came from: upstream training config, measurement, or architect placeholder."
+        },
+        "recovery_min_base_height_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    },
+    "actuation": {
+      "description": "How joint targets become torques. A policy is only faithfully reproduced under the actuator model it was trained with.",
+      "type": "object",
+      "required": [
+        "model",
+        "matches_policy_training"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "enum": [
+            "mjcf_native",
+            "external_actuator_model"
+          ]
+        },
+        "library": {
+          "type": "string",
+          "description": "Name, version and source of the external actuator model, when used."
+        },
+        "matches_policy_training": {
+          "enum": [
+            "yes",
+            "no",
+            "UNVERIFIED"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "asset_licenses": {
+      "description": "Licence per asset class when it differs from source.license_spdx (for example meshes under a non-commercial licence).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pattern",
+          "license_spdx"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "pattern": {
+            "type": "string"
+          },
+          "license_spdx": {
+            "type": "string"
+          },
+          "obligations": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

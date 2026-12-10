@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/policy-artifact.schema.json",
+  "title": "PolicyArtifact",
+  "description": "Manifest for one policy file: what it is, where it came from, and exactly how observations and actions are laid out. Status: PROPOSED.",
+  "type": "object",
+  "required": ["schema_version", "policy_id", "robot_model_id", "format", "file", "digest", "origin", "observation", "action", "control_hz"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/SemVer" },
+    "policy_id": { "$ref": "common.schema.json#/$defs/Slug" },
+    "display_name": { "type": "string" },
+    "robot_model_id": { "$ref": "common.schema.json#/$defs/Slug" },
+    "format": { "enum": ["onnx"] },
+    "file": { "type": "string", "description": "Path relative to the local policy store. Policy files are not committed." },
+    "digest": { "$ref": "common.schema.json#/$defs/Digest" },
+    "origin": {
+      "description": "upstream_pretrained: obtained from a third party and used unchanged. trained_here: produced by a TrainingJob in this project. Only trained_here may ever be described as trained or improved by this system.",
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["upstream_pretrained", "trained_here"] },
+        "source": { "$ref": "common.schema.json#/$defs/SourceRef" },
+        "training_job_id": { "$ref": "common.schema.json#/$defs/Uuid" },
+        "parent_policy_id": { "$ref": "common.schema.json#/$defs/Slug" }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "upstream_pretrained" } } }, "then": { "required": ["source"] } },
+        { "if": { "properties": { "kind": { "const": "trained_here" } } }, "then": { "required": ["training_job_id"] } }
+      ]
+    },
+    "control_hz": { "type": "number", "exclusiveMinimum": 0 },
+    "observation": {
+      "type": "object",
+      "required": ["total_dim", "channels"],
+      "additionalProperties": false,
+      "properties": {
+        "total_dim": { "type": "integer", "minimum": 1 },
+        "history_length": { "type": "integer", "minimum": 1, "default": 1 },
+        "channels": {
+          "description": "In concatenation order.",
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "dim", "unit"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "dim": { "type": "integer", "minimum": 1 },
+              "unit": { "type": "string" },
+              "frame": { "type": "string" },
+              "scale": { "type": "number" },
+              "joint_order": { "type": "array", "items": { "type": "string" } },
+              "notes": { "type": "string" }
+            }
+          }
+        },
+        "normalizer": { "enum": ["none", "embedded_in_model", "external_file"] }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["dim", "kind", "joint_order", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "dim": { "type": "integer", "minimum": 1 },
+        "kind": { "enum": ["joint_position_offset", "joint_position_absolute", "joint_torque"] },
+        "joint_order": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "scale": { "type": "number" },
+        "default_joint_pos_rad": { "type": "array", "items": { "type": "number" } },
+        "clip": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "io_verification": {
+      "description": "How the observation/action layout was confirmed. Until verified against upstream reference behaviour the layout is an assumption.",
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["UNVERIFIED", "MATCHES_UPSTREAM_REFERENCE"] },
+        "evidence": { "type": "string" }
+      }
+    },
+    "extensions": { "$ref": "common.schema.json#/$defs/Extensions" }
+  }
+}

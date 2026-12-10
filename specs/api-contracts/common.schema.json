@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/common.schema.json",
+  "title": "Common definitions",
+  "description": "Shared types. Frames, units and time bases are defined in docs/architecture/CONVENTIONS.md. Status: PROPOSED.",
+  "$defs": {
+    "SemVer": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "Uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "Slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$"
+    },
+    "Timestamp": {
+      "description": "RFC 3339 UTC or offset timestamp.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "Vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "QuatWxyz": {
+      "description": "Unit quaternion [w, x, y, z].",
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.001,
+        "maximum": 1.001
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "Pose": {
+      "description": "Pose in simulation world frame W unless the containing field says otherwise.",
+      "type": "object",
+      "required": [
+        "position_m",
+        "orientation_wxyz"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "position_m": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "orientation_wxyz": {
+          "$ref": "#/$defs/QuatWxyz"
+        }
+      }
+    },
+    "Twist": {
+      "type": "object",
+      "required": [
+        "linear_mps",
+        "angular_radps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "linear_mps": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "angular_radps": {
+          "$ref": "#/$defs/Vec3"
+        }
+      }
+    },
+    "Side": {
+      "enum": [
+        "left",
+        "right"
+      ]
+    },
+    "TrackingState": {
+      "description": "tracked: device-reported pose. emulated: the runtime reports an inferred/emulated position. lost: no pose this sample.",
+      "enum": [
+        "tracked",
+        "emulated",
+        "lost"
+      ]
+    },
+    "InteractionSourceKind": {
+      "enum": [
+        "hand",
+        "controller",
+        "desktop_pointer",
+        "scripted",
+        "voice",
+        "object",
+        "agent"
+      ]
+    },
+    "EvidenceLabel": {
+      "enum": [
+        "CONFIRMED",
+        "PROPOSED",
+        "UNVERIFIED",
+        "DEFERRED",
+        "IMPLEMENTED",
+        "TESTED_ON_LINUX",
+        "TESTED_ON_WINDOWS",
+        "TESTED_ON_QUEST",
+        "MOCK",
+        "REPLAY",
+        "ESTIMATED"
+      ]
+    },
+    "SourceRef": {
+      "description": "Where an external asset came from.",
+      "type": "object",
+      "required": [
+        "url",
+        "revision",
+        "license_spdx",
+        "retrieved_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "revision": {
+          "type": "string",
+          "description": "Commit hash, tag or release id."
+        },
+        "license_spdx": {
+          "type": "string",
+          "description": "SPDX id, or NONE-FOUND / UNVERIFIED."
+        },
+        "retrieved_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "GeneratedBy": {
+      "type": "object",
+      "required": [
+        "author_kind",
+        "created_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "author_kind": {
+          "enum": [
+            "human",
+            "template",
+            "llm",
+            "captured_interaction",
+            "search"
+          ]
+        },
+        "author_id": {
+          "type": "string",
+          "description": "Author component name and version, e.g. template-author/0.1.0."
+        },
+        "model": {
+          "type": "string",
+          "description": "Model identifier when author_kind is llm."
+        },
+        "prompt_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "RuntimeInfo": {
+      "type": "object",
+      "required": [
+        "app_version",
+        "git_revision",
+        "git_dirty",
+        "os",
+        "python",
+        "mujoco"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "app_version": {
+          "type": "string"
+        },
+        "git_revision": {
+          "type": "string"
+        },
+        "git_dirty": {
+          "type": "boolean"
+        },
+        "os": {
+          "type": "string"
+        },
+        "cpu": {
+          "type": "string"
+        },
+        "gpu": {
+          "type": "string",
+          "description": "Empty or 'none' when no discrete GPU is used."
+        },
+        "python": {
+          "type": "string"
+        },
+        "mujoco": {
+          "type": "string"
+        },
+        "onnxruntime": {
+          "type": "string"
+        },
+        "client": {
+          "type": "string",
+          "description": "Client build and user agent, when a client was attached."
+        }
+      }
+    },
+    "Extensions": {
+      "description": "The only place unknown keys are allowed. Never read by the physics path.",
+      "type": "object"
+    }
+  }
+}

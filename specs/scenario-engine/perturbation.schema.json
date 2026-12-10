@@ -1,0 +1,670 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/perturbation.schema.json",
+  "title": "Perturbation",
+  "description": "One declarative disturbance. Numeric limits here are absolute sanity bounds; robot-specific bounds come from RobotModel.bounds_profile and are enforced by the scenario compiler, which rejects (never silently clamps). Status: PROPOSED.",
+  "type": "object",
+  "required": [
+    "id",
+    "type"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Slug"
+    },
+    "type": {
+      "enum": [
+        "force_pulse",
+        "force_profile",
+        "friction_change",
+        "payload",
+        "gravity_change",
+        "command_change",
+        "sensor_noise",
+        "actuator_scale",
+        "action_delay",
+        "ice_patch",
+        "joint_friction",
+        "imu_bias",
+        "encoder_offset",
+        "path_follow"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 120
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ForcePulse"
+    },
+    {
+      "$ref": "#/$defs/ForceProfile"
+    },
+    {
+      "$ref": "#/$defs/FrictionChange"
+    },
+    {
+      "$ref": "#/$defs/Payload"
+    },
+    {
+      "$ref": "#/$defs/GravityChange"
+    },
+    {
+      "$ref": "#/$defs/CommandChange"
+    },
+    {
+      "$ref": "#/$defs/SensorNoise"
+    },
+    {
+      "$ref": "#/$defs/ActuatorScale"
+    },
+    {
+      "$ref": "#/$defs/ActionDelay"
+    },
+    {
+      "$ref": "#/$defs/IcePatch"
+    },
+    {
+      "$ref": "#/$defs/JointFriction"
+    },
+    {
+      "$ref": "#/$defs/ImuBias"
+    },
+    {
+      "$ref": "#/$defs/EncoderOffset"
+    },
+    {
+      "$ref": "#/$defs/PathFollow"
+    }
+  ],
+  "$defs": {
+    "DirectionFrame": {
+      "description": "world: W axes. robot_heading: W rotated about +Z by the robot's yaw at the moment the perturbation starts, so 'from the right' stays meaningful while the robot turns.",
+      "enum": [
+        "world",
+        "robot_heading"
+      ]
+    },
+    "ForcePulse": {
+      "description": "A force of fixed direction applied at a point on a body for a short time.",
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "body",
+        "direction",
+        "direction_frame",
+        "magnitude_n",
+        "start_s",
+        "duration_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "force_pulse"
+        },
+        "body": {
+          "type": "string",
+          "description": "MJCF body name; must be listed in RobotModel.collision.pushable_bodies."
+        },
+        "point_body_m": {
+          "$ref": "common.schema.json#/$defs/Vec3",
+          "description": "Application point in the body frame. Default: body centre of mass."
+        },
+        "direction": {
+          "$ref": "common.schema.json#/$defs/Vec3",
+          "description": "Direction the force pushes toward. Normalised by the compiler; zero vector rejected."
+        },
+        "direction_frame": {
+          "$ref": "#/$defs/DirectionFrame"
+        },
+        "magnitude_n": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 5
+        },
+        "shape": {
+          "enum": [
+            "rectangular",
+            "half_sine",
+            "triangular"
+          ],
+          "default": "rectangular"
+        }
+      }
+    },
+    "ForceProfile": {
+      "description": "A sampled force time series, normally captured from an embodied push and replayed open-loop. Values are ESTIMATED solver contact forces from the source run, not measurements of a human hand.",
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "body",
+        "direction_frame",
+        "start_s",
+        "sample_period_s",
+        "samples",
+        "origin"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "force_profile"
+        },
+        "body": {
+          "type": "string"
+        },
+        "direction_frame": {
+          "$ref": "#/$defs/DirectionFrame"
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "sample_period_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.1
+        },
+        "samples": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5000,
+          "items": {
+            "type": "object",
+            "required": [
+              "force_n",
+              "point_body_m"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "force_n": {
+                "$ref": "common.schema.json#/$defs/Vec3"
+              },
+              "point_body_m": {
+                "$ref": "common.schema.json#/$defs/Vec3"
+              }
+            }
+          }
+        },
+        "origin": {
+          "type": "object",
+          "required": [
+            "source_run_id",
+            "source_event_id",
+            "contact_mapping_id",
+            "contact_mapping_version"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source_run_id": {
+              "$ref": "common.schema.json#/$defs/Uuid"
+            },
+            "source_event_id": {
+              "$ref": "common.schema.json#/$defs/Uuid"
+            },
+            "contact_mapping_id": {
+              "$ref": "common.schema.json#/$defs/Slug"
+            },
+            "contact_mapping_version": {
+              "$ref": "common.schema.json#/$defs/SemVer"
+            }
+          }
+        }
+      }
+    },
+    "FrictionChange": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "target",
+        "friction_mu",
+        "start_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "friction_change"
+        },
+        "target": {
+          "enum": [
+            "ground",
+            "feet"
+          ]
+        },
+        "friction_mu": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 3
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "end_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "body",
+        "mass_kg"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "payload"
+        },
+        "body": {
+          "type": "string"
+        },
+        "mass_kg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "offset_body_m": {
+          "$ref": "common.schema.json#/$defs/Vec3"
+        }
+      }
+    },
+    "GravityChange": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "gravity_mps2",
+        "start_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "gravity_change"
+        },
+        "gravity_mps2": {
+          "$ref": "common.schema.json#/$defs/Vec3"
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        }
+      }
+    },
+    "CommandChange": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "command",
+        "start_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "command_change"
+        },
+        "command": {
+          "$ref": "scenario.schema.json#/$defs/VelocityCommand"
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        }
+      }
+    },
+    "SensorNoise": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "channel",
+        "std"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "sensor_noise"
+        },
+        "channel": {
+          "type": "string",
+          "description": "Observation channel name declared in PolicyArtifact.observation."
+        },
+        "std": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Standard deviation in the channel's own unit."
+        },
+        "bias": {
+          "type": "number",
+          "default": 0
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600,
+          "default": 0
+        }
+      }
+    },
+    "ActuatorScale": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "actuators",
+        "strength_scale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "actuator_scale"
+        },
+        "actuators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "strength_scale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600,
+          "default": 0
+        }
+      }
+    },
+    "ActionDelay": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "delay_control_steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "action_delay"
+        },
+        "delay_control_steps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        }
+      }
+    },
+    "IcePatch": {
+      "description": "A rectangular low-friction patch on the floor, placed in the robot's START-HEADING frame relative to its start position (x forward, y left). Feet inside it get the patch friction.",
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "center_m",
+        "size_m",
+        "friction_mu"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "ice_patch"
+        },
+        "center_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -10,
+            "maximum": 10
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[forward, left] from the start position, metres"
+        },
+        "size_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[length along heading, width], metres"
+        },
+        "friction_mu": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 3
+        }
+      }
+    },
+    "JointFriction": {
+      "description": "Scales the actuator model's velocity-independent joint friction (as upstream randomises it in training).",
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "scale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "joint_friction"
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10
+        },
+        "joints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "ImuBias": {
+      "description": "A fixed tilt error of the orientation estimate: the projected-gravity observation is rotated by roll/pitch.",
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "roll_rad",
+        "pitch_rad"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "imu_bias"
+        },
+        "roll_rad": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "pitch_rad": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600,
+          "default": 0
+        }
+      }
+    },
+    "EncoderOffset": {
+      "description": "A constant offset added to the measured position of the listed joints (calibration error).",
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "joints",
+        "offset_rad"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "encoder_offset"
+        },
+        "joints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "offset_rad": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600,
+          "default": 0
+        }
+      }
+    },
+    "PathFollow": {
+      "description": "Walk a planned path with a deterministic path follower (2026-12-05). The ideal path is integrated from the robot's pose at start_s through the segments (unicycle model); each control step the follower sets the velocity command that steers the robot back onto it (pure pursuit with a heading-error turn command, turning while stepping forward). Kind 'turn' is a heading controller to the stated total angle. Segment commands are checked against the robot's command limits; the follower's own output stays inside them. Status: PROPOSED.",
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "start_s",
+        "kind",
+        "segments",
+        "loops",
+        "follower",
+        "lookahead_m"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "label": true,
+        "type": {
+          "const": "path_follow"
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "kind": {
+          "enum": [
+            "circle",
+            "figure_eight",
+            "square",
+            "straight",
+            "turn"
+          ]
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "required": [
+              "command",
+              "duration_s"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "command": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "description": "[forward_mps, lateral_mps, yaw_rate_radps] of the ideal path"
+              },
+              "duration_s": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 600
+              }
+            }
+          }
+        },
+        "loops": {
+          "type": "boolean",
+          "description": "true = repeat the path until the run ends"
+        },
+        "follower": {
+          "const": "pure-pursuit@1.0.0"
+        },
+        "lookahead_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 2.0
+        }
+      }
+    }
+  }
+}

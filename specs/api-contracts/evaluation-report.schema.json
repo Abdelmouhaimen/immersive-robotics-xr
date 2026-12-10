@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/evaluation-report.schema.json",
+  "title": "EvaluationReport",
+  "description": "Aggregate over a set of EvaluationRuns. Every number is computed from the listed runs; narrative text may explain numbers but may not introduce any. Status: PROPOSED.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "report_id",
+    "created_at",
+    "title",
+    "run_ids",
+    "groups",
+    "caveats",
+    "proof_level"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/SemVer"
+    },
+    "report_id": {
+      "$ref": "common.schema.json#/$defs/Uuid"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/Timestamp"
+    },
+    "title": {
+      "type": "string"
+    },
+    "suite": {
+      "type": "object",
+      "required": [
+        "suite_id",
+        "suite_digest",
+        "role"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "suite_id": {
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
+        "suite_digest": {
+          "$ref": "common.schema.json#/$defs/Digest"
+        },
+        "role": {
+          "enum": [
+            "exploratory",
+            "nominal_sanity",
+            "regression",
+            "held_out",
+            "target"
+          ]
+        }
+      }
+    },
+    "run_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/Uuid"
+      }
+    },
+    "excluded_runs": {
+      "description": "Runs left out, each with a reason. Silent exclusion is not allowed.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "run_id": {
+            "$ref": "common.schema.json#/$defs/Uuid"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "policy_id",
+          "policy_digest",
+          "scenario_id",
+          "spec_digest",
+          "disturbance_kind",
+          "n_trials",
+          "n_falls",
+          "fall_rate",
+          "fall_rate_ci"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "policy_id": {
+            "$ref": "common.schema.json#/$defs/Slug"
+          },
+          "policy_digest": {
+            "$ref": "common.schema.json#/$defs/Digest"
+          },
+          "scenario_id": {
+            "$ref": "common.schema.json#/$defs/Slug"
+          },
+          "spec_digest": {
+            "$ref": "common.schema.json#/$defs/Digest"
+          },
+          "disturbance_kind": {
+            "enum": [
+              "scripted",
+              "embodied",
+              "replayed_embodied",
+              "none"
+            ]
+          },
+          "n_trials": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "n_falls": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fall_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "fall_rate_ci": {
+            "type": "object",
+            "required": [
+              "method",
+              "level",
+              "low",
+              "high"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "method": {
+                "enum": [
+                  "wilson"
+                ]
+              },
+              "level": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "low": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "high": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "recovery_time_s": {
+            "$ref": "#/$defs/Summary"
+          },
+          "max_tilt_rad": {
+            "$ref": "#/$defs/Summary"
+          },
+          "velocity_tracking_rmse_mps": {
+            "$ref": "#/$defs/Summary"
+          },
+          "worst_run_id": {
+            "$ref": "common.schema.json#/$defs/Uuid"
+          },
+          "seeds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "uniqueItems": true
+          },
+          "n_upright_at_end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "upright_at_end_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "upright_at_end_ci": {
+            "$ref": "#/properties/groups/items/properties/fall_rate_ci"
+          },
+          "get_up_time_s": {
+            "$ref": "#/$defs/Summary"
+          },
+          "time_down_s": {
+            "$ref": "#/$defs/Summary"
+          },
+          "robustness_score": {
+            "$ref": "#/$defs/Summary"
+          },
+          "n_route_completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progress_m": {
+            "$ref": "#/$defs/Summary"
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "baseline_policy_id",
+          "candidate_policy_id",
+          "scenario_id",
+          "paired_by_seed",
+          "n_pairs",
+          "fall_rate_delta",
+          "method",
+          "claim_allowed"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "baseline_policy_id": {
+            "$ref": "common.schema.json#/$defs/Slug"
+          },
+          "candidate_policy_id": {
+            "$ref": "common.schema.json#/$defs/Slug"
+          },
+          "scenario_id": {
+            "$ref": "common.schema.json#/$defs/Slug"
+          },
+          "paired_by_seed": {
+            "type": "boolean"
+          },
+          "n_pairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fall_rate_delta": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "candidate minus baseline."
+          },
+          "method": {
+            "enum": [
+              "mcnemar_exact",
+              "descriptive_only"
+            ]
+          },
+          "p_value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "discordant_pairs": {
+            "type": "object",
+            "required": [
+              "baseline_only_fell",
+              "candidate_only_fell"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "baseline_only_fell": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "candidate_only_fell": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "claim_allowed": {
+            "description": "The strongest statement the evidence rules permit for this comparison.",
+            "enum": [
+              "none",
+              "differs_descriptively",
+              "candidate_better_on_this_suite",
+              "candidate_worse_on_this_suite"
+            ]
+          }
+        }
+      }
+    },
+    "narrative": {
+      "description": "Optional human- or model-written explanation. Carries its author so readers can tell it from computed results.",
+      "type": "object",
+      "required": [
+        "text",
+        "generated_by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "generated_by": {
+          "$ref": "common.schema.json#/$defs/GeneratedBy"
+        }
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "proof_level": {
+      "description": "Highest rung of the proof ladder in docs/validation/EVIDENCE_RULES.md that every run in the report reaches.",
+      "enum": [
+        "P0_displayed",
+        "P1_dynamics_simulated",
+        "P2_policy_driven",
+        "P3_bounded_disturbance_logged",
+        "P4_repeatable_evaluation",
+        "P5_embodied_on_device",
+        "P6_trained_and_gated"
+      ]
+    },
+    "evidence_labels": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/EvidenceLabel"
+      }
+    }
+  },
+  "$defs": {
+    "Summary": {
+      "type": "object",
+      "required": [
+        "n",
+        "median"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "median": {
+          "type": "number"
+        },
+        "q1": {
+          "type": "number"
+        },
+        "q3": {
+          "type": "number"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "contact_mapping_id": "bench-push",
+  "version": "1.0.0",
+  "method": "virtual_coupled_proxy",
+  "description": "Live bench, ADR-0005. One proxy per side: an index-fingertip sphere when that hand is tracked, a controller-tip sphere (WebXR target-ray origin) when a controller is held. Each proxy is a 0.05 kg gravity-compensated body on three slide joints, pulled toward its tracked target by a spring-damper on relative position and velocity whose force is clamped to max_force_n. Proxies touch only the push-target boxes added to the trunk, head and both upper and lower legs (95 % of each body's visual-mesh bounds; documented local model modification, identity-tested); never the floor, terrain, the robot's own hulls or each other. The force reaching the robot is MuJoCo's contact force, reported as ESTIMATED. Palm contact is not modelled in this version.",
+  "proxies": [
+    {
+      "proxy_id": "left-hand-tip",
+      "source": "hand",
+      "attach_to": "left index-finger-tip joint",
+      "shape": "sphere",
+      "size_m": [
+        0.012
+      ],
+      "mass_kg": 0.05,
+      "friction_mu": 0.8
+    },
+    {
+      "proxy_id": "right-hand-tip",
+      "source": "hand",
+      "attach_to": "right index-finger-tip joint",
+      "shape": "sphere",
+      "size_m": [
+        0.012
+      ],
+      "mass_kg": 0.05,
+      "friction_mu": 0.8
+    },
+    {
+      "proxy_id": "left-controller-tip",
+      "source": "controller",
+      "attach_to": "left target-ray (aim) origin",
+      "shape": "sphere",
+      "size_m": [
+        0.02
+      ],
+      "mass_kg": 0.05,
+      "friction_mu": 0.8
+    },
+    {
+      "proxy_id": "right-controller-tip",
+      "source": "controller",
+      "attach_to": "right target-ray (aim) origin",
+      "shape": "sphere",
+      "size_m": [
+        0.02
+      ],
+      "mass_kg": 0.05,
+      "friction_mu": 0.8
+    }
+  ],
+  "coupling": {
+    "stiffness_n_per_m": 200,
+    "damping_n_s_per_m": 6,
+    "max_force_n": 5
+  },
+  "safety": {
+    "max_target_speed_mps": 1.0,
+    "teleport_distance_m": 0.25,
+    "tracking_loss_hold_s": 0.15,
+    "stale_input_s": 0.25
+  },
+  "calibration": {
+    "status": "CALIBRATED_IN_SIM",
+    "evidence": ".sdd/changes/CHG-20261127-m02-m05-headset-emulated/evidence.md; tests/unit/test_embodied_push.py (ceiling, impact bound, guard rails, identity, replay, capture). Not calibrated against a real headset."
+  }
+}

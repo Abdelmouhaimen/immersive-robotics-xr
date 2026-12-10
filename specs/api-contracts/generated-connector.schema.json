@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/generated-connector.schema.json",
+  "title": "GeneratedConnector",
+  "description": "FUTURE (M-19/M-20). A declarative binding from an input (gesture, control, voice) to a pre-approved action on a target. It contains no code: an agent chooses among actions that an installed, human-reviewed driver already exposes. Status: PROPOSED, DEFERRED. No connector capability exists.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "connector_id",
+    "created_at",
+    "generated_by",
+    "target",
+    "bindings",
+    "limits",
+    "state"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/SemVer"
+    },
+    "connector_id": {
+      "$ref": "common.schema.json#/$defs/Slug"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/Timestamp"
+    },
+    "generated_by": {
+      "$ref": "common.schema.json#/$defs/GeneratedBy"
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "kind",
+        "driver_id",
+        "driver_version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "sim_object",
+            "sim_robot",
+            "host_application",
+            "external_device",
+            "physical_robot"
+          ]
+        },
+        "driver_id": {
+          "$ref": "common.schema.json#/$defs/Slug",
+          "description": "An installed driver reviewed by a human. Agents cannot create drivers."
+        },
+        "driver_version": {
+          "$ref": "common.schema.json#/$defs/SemVer"
+        },
+        "device_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": [
+          "input",
+          "action"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "pinch",
+                  "swipe",
+                  "palm_pose",
+                  "head_pose",
+                  "spatial_knob",
+                  "spatial_slider",
+                  "spatial_button",
+                  "spatial_pad",
+                  "voice_phrase"
+                ]
+              },
+              "side": {
+                "$ref": "common.schema.json#/$defs/Side"
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 60
+              }
+            }
+          },
+          "action": {
+            "type": "object",
+            "required": [
+              "action_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "action_id": {
+                "$ref": "common.schema.json#/$defs/Slug",
+                "description": "Must be an action the named driver declares."
+              },
+              "mapping": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "input_range": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "output_range": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "curve": {
+                    "enum": [
+                      "linear",
+                      "step"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "max_rate_hz",
+        "watchdog_timeout_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_rate_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "watchdog_timeout_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "output_clamps": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "state": {
+      "description": "proposed -> dry_run_passed -> armed (human) -> disarmed. Only 'armed' executes actions.",
+      "enum": [
+        "proposed",
+        "dry_run_passed",
+        "armed",
+        "disarmed",
+        "revoked"
+      ]
+    },
+    "permission": {
+      "type": "object",
+      "required": [
+        "granted_by",
+        "granted_at",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "granted_by": {
+          "const": "human"
+        },
+        "granted_at": {
+          "$ref": "common.schema.json#/$defs/Timestamp"
+        },
+        "scope": {
+          "type": "string"
+        }
+      }
+    },
+    "verification": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "kind",
+          "result"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "$ref": "common.schema.json#/$defs/Timestamp"
+          },
+          "kind": {
+            "enum": [
+              "dry_run",
+              "receipt",
+              "before_after_observation"
+            ]
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "inconclusive"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "armed"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "permission"
+        ]
+      }
+    }
+  ]
+}

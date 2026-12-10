@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "policy_id": "go2_helpforce_v2",
+  "display_name": "Helpforce Go2 v2 (v1 fine-tuned with pushes and payloads; the authors' current policy)",
+  "robot_model_id": "unitree_go2",
+  "format": "onnx",
+  "file": "policy-crosscheck@d871bd3/policy-crosscheck-d871bd3f11ef87ac963a8e4c51afa36c1d635d16/policies/helpforce_go2_v2.onnx",
+  "digest": "sha256:c895c8f1f37ff568bfe7a14c010ef4980dccf02f75d08a8ce3ade95e3dd92dfb",
+  "origin": {
+    "kind": "upstream_pretrained",
+    "source": {
+      "url": "https://github.com/Helpforce-AI/policy-crosscheck",
+      "revision": "d871bd3f11ef87ac963a8e4c51afa36c1d635d16",
+      "license_spdx": "Apache-2.0",
+      "retrieved_at": "2026-12-01T17:40:41Z"
+    }
+  },
+  "control_hz": 50.0,
+  "observation": {
+    "total_dim": 48,
+    "history_length": 1,
+    "channels": [
+      {
+        "name": "base_lin_vel",
+        "dim": 3,
+        "unit": "m/s, body frame"
+      },
+      {
+        "name": "base_ang_vel",
+        "dim": 3,
+        "unit": "rad/s"
+      },
+      {
+        "name": "projected_gravity",
+        "dim": 3,
+        "unit": "unit vector"
+      },
+      {
+        "name": "command",
+        "dim": 3,
+        "unit": "vx, vy (m/s), wz (rad/s)"
+      },
+      {
+        "name": "joint_pos",
+        "dim": 12,
+        "unit": "rad rel. default"
+      },
+      {
+        "name": "joint_vel",
+        "dim": 12,
+        "unit": "rad/s"
+      },
+      {
+        "name": "actions",
+        "dim": 12,
+        "unit": "policy output"
+      }
+    ],
+    "normalizer": "none"
+  },
+  "action": {
+    "dim": 12,
+    "kind": "joint_position_offset",
+    "joint_order": [
+      "FL_hip_joint",
+      "FR_hip_joint",
+      "RL_hip_joint",
+      "RR_hip_joint",
+      "FL_thigh_joint",
+      "FR_thigh_joint",
+      "RL_thigh_joint",
+      "RR_thigh_joint",
+      "FL_calf_joint",
+      "FR_calf_joint",
+      "RL_calf_joint",
+      "RR_calf_joint"
+    ],
+    "scale": 0.25,
+    "default_joint_pos_rad": [
+      0.1,
+      -0.1,
+      0.1,
+      -0.1,
+      0.8,
+      0.8,
+      1.0,
+      1.0,
+      -1.5,
+      -1.5,
+      -1.5,
+      -1.5
+    ]
+  },
+  "io_verification": {
+    "status": "UNVERIFIED",
+    "evidence": "authors' MuJoCo loop reproduced; walks 5.0 m in 10 s at 0.5 m/s, stands at 0.32 m (2026-12-01)"
+  }
+}

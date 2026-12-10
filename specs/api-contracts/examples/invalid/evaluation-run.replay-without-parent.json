@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e08",
+  "kind": "replay",
+  "created_at": "2026-11-11T12:00:00Z",
+  "scenario": {
+    "scenario_id": "side-push-low-friction",
+    "spec_digest": "sha256:3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d"
+  },
+  "robot_model": {
+    "robot_model_id": "microduck-draft",
+    "model_digest": "sha256:1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b"
+  },
+  "policy": {
+    "policy_id": "velstand",
+    "digest": "sha256:2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c",
+    "origin_kind": "upstream_pretrained"
+  },
+  "seed": 7,
+  "runtime": {
+    "app_version": "0.0.0-example",
+    "git_revision": "0000000",
+    "git_dirty": false,
+    "os": "Ubuntu 24.04 x86_64",
+    "cpu": "example",
+    "gpu": "none",
+    "python": "3.12",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4"
+  },
+  "timing": {
+    "physics_timestep_s": 0.005,
+    "control_decimation": 4,
+    "steps_executed": 2000,
+    "pacing": "as_fast_as_possible"
+  },
+  "disturbance_sources": {
+    "scripted_count": 1,
+    "embodied_interaction_count": 0
+  },
+  "outcome": {
+    "status": "completed",
+    "fell": false,
+    "recovered": true,
+    "recovery_time_s": 0.8,
+    "max_tilt_rad": 0.31,
+    "min_base_height_m": 0.1,
+    "survived_s": 10.0,
+    "fall_detector_id": "microduck-upstream-draft"
+  },
+  "artifacts": {
+    "journal": "runs/example/journal.jsonl",
+    "final_state_digest": "sha256:4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e",
+    "replay_verified": "not_checked"
+  },
+  "evidence_labels": [
+    "UNVERIFIED"
+  ]
+}

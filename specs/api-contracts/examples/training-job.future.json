@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "training_job_id": "0193a1e2-7c4e-7a10-9b6f-3f2a5d0c1e31",
+  "created_at": "2026-11-11T12:00:00Z",
+  "status": "queued",
+  "algorithm": "ppo",
+  "code": {
+    "git_revision": "0000000",
+    "git_dirty": false,
+    "framework": "example-framework 0.0"
+  },
+  "environment": {
+    "robot_model_id": "microduck-draft",
+    "model_digest": "sha256:1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+    "reward_config_digest": "sha256:6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a",
+    "perturbation_distribution_digest": "sha256:7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b"
+  },
+  "compute": {
+    "location": "local",
+    "os": "example",
+    "device": "example"
+  },
+  "inputs": {
+    "parent_policy_id": "velstand",
+    "parent_policy_digest": "sha256:2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c",
+    "training_scenario_digests": [
+      "sha256:3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d"
+    ]
+  },
+  "seeds": [
+    0
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0.0",
+  "robot_model_id": "unitree_go2",
+  "display_name": "Unitree Go2 quadruped, simulated",
+  "source": {
+    "url": "https://github.com/Helpforce-AI/policy-crosscheck",
+    "revision": "d871bd3f11ef87ac963a8e4c51afa36c1d635d16",
+    "license_spdx": "Apache-2.0",
+    "notes": "Policies and code Apache-2.0 (Helpforce AI). go2/ is a MuJoCo Menagerie Go2 description, BSD-3-Clause (Unitree Robotics), with its own LICENSE.",
+    "retrieved_at": "2026-12-01T17:40:41Z"
+  },
+  "asset_licenses": [
+    {
+      "pattern": "assets/*",
+      "license_spdx": "BSD-3-Clause",
+      "obligations": "Keep Unitree's copyright notice and licence text (go2/LICENSE) with redistributions"
+    }
+  ],
+  "mjcf_entry": "scene.xml",
+  "assets": [
+    {
+      "path": "assets/base_0.obj",
+      "digest": "sha256:8cdc53719002a5ee737d867904e534a6d6fa930b616bdcc1b3131e577d4e46c0"
+    },
+    {
+      "path": "assets/base_1.obj",
+      "digest": "sha256:39d2f4724ff64dd5a0640c308fd98902a2946660a8d033ec8dbf368fd5af0dd6"
+    },
+    {
+      "path": "assets/base_2.obj",
+      "digest": "sha256:29cae463f95d678e4ede863c36c9b19b0d356b8340412add10670d70bdcc3095"
+    },
+    {
+      "path": "assets/base_3.obj",
+      "digest": "sha256:f51ba43bf300e68957a0c1aa83eaf3e4926f4ac7e64a0d6c33ae5d21fcbcf5f6"
+    },
+    {
+      "path": "assets/base_4.obj",
+      "digest": "sha256:49ddec0129546e5dd2075d5beacf7f207baa2860aeff7626818e64d2efbf3821"
+    },
+    {
+      "path": "assets/calf_0.obj",
+      "digest": "sha256:4a818cd563c5b7e2a271504442d05fd777d38cbaa028d4a10ad29c9f87bb355e"
+    },
+    {
+      "path": "assets/calf_1.obj",
+      "digest": "sha256:51950c3a153ae3208592df86ea11c9d6756f8f645ebca5caf6910c61aeb03817"
+    },
+    {
+      "path": "assets/calf_mirror_0.obj",
+      "digest": "sha256:6dc0406207a1c08a5953fd5962aca1a270fd06593d30d100205e05c1b32d4af2"
+    },
+    {
+      "path": "assets/calf_mirror_1.obj",
+      "digest": "sha256:f84f5af90b914633165beb3a5493ee499169144c5797dcf04c6eb5842f74b31a"
+    },
+    {
+      "path": "assets/foot.obj",
+      "digest": "sha256:df9e78a7c0110d02557439010f2a5f11f0ec4fd907b32704145dbd6aa7affc0b"
+    },
+    {
+      "path": "assets/hip_0.obj",
+      "digest": "sha256:cc29932ab4d251ce3f72389ec4c1f757e44eee138b87e772b648c2bc76b506cd"
+    },
+    {
+      "path": "assets/hip_1.obj",
+      "digest": "sha256:3fd5bd9b2ef6abe622c0739d3c67eaa1679b19b47132951972c4892a779ea7cf"
+    },
+    {
+      "path": "assets/thigh_0.obj",
+      "digest": "sha256:bb3edfe6a7b04f4f4dff1ce7b05d426ddce941e276cc6372fb542055893c71ec"
+    },
+    {
+      "path": "assets/thigh_1.obj",
+      "digest": "sha256:3a631822f9f7d2114b1b79dcdff5abf95103630abb7d91d1f3b8b18117132ed2"
+    },
+    {
+      "path": "assets/thigh_mirror_0.obj",
+      "digest": "sha256:07abaedce761f1dd48647384ac14ba1959276bc78d5a2a62051e8f1c6093933b"
+    },
+    {
+      "path": "assets/thigh_mirror_1.obj",
+      "digest": "sha256:db984a3e983eabbc9b38183427cca9ab0bb3bdb049f9eab030e06edda36579d6"
+    },
+    {
+      "path": "go2.png",
+      "digest": "sha256:838924da23e5034f7210a14e3540194750ab1469110c6d3832909dc55968a5e9"
+    },
+    {
+      "path": "go2.xml",
+      "digest": "sha256:50adb09a4365293e2acdaf2010ae35a82b0f09fea18ae51806fef91e310ed04a"
+    },
+    {
+      "path": "scene.xml",
+      "digest": "sha256:b56123ea2bf09070bf4054f0be9aa418e49041ddddce44dbbf7ab35e8b732641"
+    }
+  ],
+  "model_digest": "sha256:df316d4fa488f45feea6f7dee2f59da781202bb098927225731f214a4d7abe90",
+  "local_modifications": [
+    {
+      "path": "scene.xml",
+      "reason": "At compile time (not on disk): timestep set to the policy's; hinge damping and friction loss zeroed, as in the authors' matched MuJoCo loop; PD torque computed in Python each physics step, as in the authors' deploy loop"
+    }
+  ],
+  "actuation": {
+    "model": "external_actuator_model",
+    "library": "PD torque in Python (numpy), as in the authors' MuJoCo deploy loop",
+    "matches_policy_training": "UNVERIFIED",
+    "notes": "kp [25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0], kd [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], action scale 0.25; sim-to-sim from the authors' trainer"
+  },
+  "frames": {
+    "root_body": "base",
+    "forward_axis": "+x",
+    "up_axis": "+z"
+  },
+  "timing": {
+    "physics_timestep_s": 0.005,
+    "control_decimation": 4
+  },
+  "joints": [
+    {
+      "name": "FL_hip_joint",
+      "range_rad": [
+        -1.0472,
+        1.0472
+      ]
+    },
+    {
+      "name": "FR_hip_joint",
+      "range_rad": [
+        -1.0472,
+        1.0472
+      ]
+    },
+    {
+      "name": "RL_hip_joint",
+      "range_rad": [
+        -1.0472,
+        1.0472
+      ]
+    },
+    {
+      "name": "RR_hip_joint",
+      "range_rad": [
+        -1.0472,
+        1.0472
+      ]
+    },
+    {
+      "name": "FL_thigh_joint",
+      "range_rad": [
+        -1.5708,
+        3.4907
+      ]
+    },
+    {
+      "name": "FR_thigh_joint",
+      "range_rad": [
+        -1.5708,
+        3.4907
+      ]
+    },
+    {
+      "name": "RL_thigh_joint",
+      "range_rad": [
+        -0.5236,
+        4.5379
+      ]
+    },
+    {
+      "name": "RR_thigh_joint",
+      "range_rad": [
+        -0.5236,
+        4.5379
+      ]
+    },
+    {
+      "name": "FL_calf_joint",
+      "range_rad": [
+        -2.7227,
+        -0.8378
+      ]
+    },
+    {
+      "name": "FR_calf_joint",
+      "range_rad": [
+        -2.7227,
+        -0.8378
+      ]
+    },
+    {
+      "name": "RL_calf_joint",
+      "range_rad": [
+        -2.7227,
+        -0.8378
+      ]
+    },
+    {
+      "name": "RR_calf_joint",
+      "range_rad": [
+        -2.7227,
+        -0.8378
+      ]
+    }
+  ],
+  "actuators": [
+    {
+      "name": "FL_hip",
+      "joint": "FL_hip_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "FR_hip",
+      "joint": "FR_hip_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "RL_hip",
+      "joint": "RL_hip_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "RR_hip",
+      "joint": "RR_hip_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "FL_thigh",
+      "joint": "FL_thigh_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "FR_thigh",
+      "joint": "FR_thigh_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "RL_thigh",
+      "joint": "RL_thigh_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "RR_thigh",
+      "joint": "RR_thigh_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "FL_calf",
+      "joint": "FL_calf_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "FR_calf",
+      "joint": "FR_calf_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "RL_calf",
+      "joint": "RL_calf_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "RR_calf",
+      "joint": "RR_calf_joint",
+      "kind": "torque"
+    }
+  ],
+  "sensors": [],
+  "reset_poses": {
+    "default": {
+      "source": "explicit_qpos"
+    }
+  },
+  "physical": {
+    "total_mass_kg": 15.2064,
+    "nominal_base_height_m": 0.4,
+    "measured_from": "total mass from the compiled model"
+  },
+  "collision": {
+    "pushable_bodies": [
+      "base"
+    ],
+    "foot_bodies": [
+      "FL_calf",
+      "FR_calf",
+      "RL_calf",
+      "RR_calf"
+    ],
+    "notes": "Menagerie collision primitives; foot spheres FL FR RL RR"
+  },
+  "bounds_profile": {
+    "max_external_force_n": 150.0,
+    "max_impulse_n_s": 30.0,
+    "ground_friction_mu_range": [
+      0.05,
+      1.5
+    ],
+    "max_payload_kg": 6.0,
+    "max_slope_rad": 0.3,
+    "gravity_magnitude_range_mps2": [
+      1.0,
+      15.0
+    ],
+    "max_command": {
+      "forward_mps": 1.0,
+      "lateral_mps": 0.6,
+      "yaw_rate_radps": 1.0
+    },
+    "rationale": "PLACEHOLDERS (M-21). Commands within the Isaac Lab velocity task's range. Force scaled to a 15 kg quadruped (150 N); payload up to the 6 kg the authors tested. Re-measure with a margin scan."
+  },
+  "fall_detector": {
+    "fall_detector_id": "unitree-go2-v1",
+    "max_tilt_rad": 1.0472,
+    "min_base_height_m": 0.12,
+    "illegal_contact_bodies": [],
+    "confirm_time_s": 0.1,
+    "recovery_stable_time_s": 0.5,
+    "recovery_tilt_rad": 0.5236,
+    "recovery_min_base_height_m": 0.2,
+    "threshold_source": "PLACEHOLDERS (M-21): base nominally 0.32 m standing; 60 deg roll/pitch or base below 0.12 m = down (the authors' loop ends an episode on body-ground contact or up-axis below 0.5)."
+  }
+}

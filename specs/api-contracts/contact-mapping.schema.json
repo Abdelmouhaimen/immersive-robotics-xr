@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irsp.invalid/contracts/contact-mapping.schema.json",
+  "title": "ContactMapping",
+  "description": "Versioned parameters of the model that turns a tracked hand/controller pose into a bounded simulated contact (ADR-0005). This is the 'force calibration version' referred to in the demonstration contract. Changing any value requires a new version, because it changes what an estimated force means. Status: PROPOSED.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contact_mapping_id",
+    "version",
+    "method",
+    "proxies",
+    "coupling",
+    "safety"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/SemVer"
+    },
+    "contact_mapping_id": {
+      "$ref": "common.schema.json#/$defs/Slug"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/SemVer"
+    },
+    "method": {
+      "const": "virtual_coupled_proxy"
+    },
+    "description": {
+      "type": "string"
+    },
+    "proxies": {
+      "description": "Collision proxies per input source.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "proxy_id",
+          "source",
+          "attach_to",
+          "shape",
+          "size_m",
+          "mass_kg"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "proxy_id": {
+            "$ref": "common.schema.json#/$defs/Slug"
+          },
+          "source": {
+            "enum": [
+              "hand",
+              "controller",
+              "desktop_pointer"
+            ]
+          },
+          "attach_to": {
+            "type": "string",
+            "description": "Tracked point the proxy follows, e.g. palm, index-finger-tip, grip."
+          },
+          "shape": {
+            "enum": [
+              "sphere",
+              "capsule",
+              "box"
+            ]
+          },
+          "size_m": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "mass_kg": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "friction_mu": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 3
+          }
+        }
+      }
+    },
+    "coupling": {
+      "description": "Spring-damper that pulls the dynamic proxy toward the tracked target, with a hard force ceiling.",
+      "type": "object",
+      "required": [
+        "stiffness_n_per_m",
+        "damping_n_s_per_m",
+        "max_force_n"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stiffness_n_per_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "damping_n_s_per_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_force_n": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rotational_stiffness_nm_per_rad": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_torque_nm": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "required": [
+        "max_target_speed_mps",
+        "teleport_distance_m",
+        "tracking_loss_hold_s",
+        "stale_input_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_target_speed_mps": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Target motion faster than this is rate-limited and flagged. When rate_limit_zone_m is given, this limit applies within that distance of the robot's touchable surfaces; otherwise everywhere."
+        },
+        "teleport_distance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "A target jump larger than this between samples disengages the proxy instead of yanking it."
+        },
+        "tracking_loss_hold_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "How long the proxy holds its last target after tracking is lost before it disengages."
+        },
+        "stale_input_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Input older than this is not applied."
+        },
+        "rate_limit_zone_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional. Distance from the robot's touchable surfaces (push targets) within which max_target_speed_mps applies. A step whose start or end lies inside the zone is limited. Outside it, free_space_target_speed_mps applies."
+        },
+        "free_space_target_speed_mps": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional, requires rate_limit_zone_m. Target speed limit away from the robot; also bounds the launch speed of a released object."
+        },
+        "near_miss_distance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional. A proxy that comes within this distance of a touchable surface and leaves without contact produces a near_miss event."
+        }
+      },
+      "dependentRequired": {
+        "free_space_target_speed_mps": [
+          "rate_limit_zone_m"
+        ],
+        "rate_limit_zone_m": [
+          "free_space_target_speed_mps"
+        ]
+      }
+    },
+    "calibration": {
+      "description": "Evidence that the mapping behaves as described (see TEST_STRATEGY proxy calibration tests).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "UNCALIBRATED",
+            "CALIBRATED_IN_SIM"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "grasp": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional (M-09). Holding an object: a spring-damper between the proxy (plus the offset at grab time) and the object, force clamped; never above coupling.max_force_n.",
+      "required": [
+        "stiffness_n_per_m",
+        "damping_n_s_per_m",
+        "max_force_n"
+      ],
+      "properties": {
+        "stiffness_n_per_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "damping_n_s_per_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_force_n": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Grasp ceiling; the runtime uses min(this, coupling.max_force_n)."
+        },
+        "rotational_damping_n_m_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Damps the held object's spin."
+        }
+      }
+    }
+  }
+}

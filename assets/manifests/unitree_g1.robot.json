@@ -1,0 +1,560 @@
+{
+  "schema_version": "1.0.0",
+  "robot_model_id": "unitree_g1",
+  "display_name": "Unitree G1 humanoid (12-DoF legs), simulated",
+  "source": {
+    "url": "https://github.com/unitreerobotics/unitree_rl_gym",
+    "revision": "276801e46c5d433564f24658bac64f254b7d2d4b",
+    "license_spdx": "BSD-3-Clause",
+    "notes": "Code BSD-3-Clause (LICENSE, Unitree Robotics). Meshes and the pre-trained policy ship in the same repository without a separate licence; treated as covered by the repository licence (not separately confirmed).",
+    "retrieved_at": "2026-12-01T17:40:41Z"
+  },
+  "asset_licenses": [
+    {
+      "pattern": "meshes/*.STL",
+      "license_spdx": "BSD-3-Clause",
+      "obligations": "Keep Unitree's copyright notice and licence text with redistributions (repository licence; not separately confirmed for meshes)"
+    }
+  ],
+  "mjcf_entry": "scene.xml",
+  "assets": [
+    {
+      "path": "g1_12dof.xml",
+      "digest": "sha256:747ede40aa726b7352bae8353e95d0d0f908cec2257a27cbd78bc6e5a2d5a314"
+    },
+    {
+      "path": "g1_23dof.xml",
+      "digest": "sha256:aaca282f79cc4cdd20fafa27656e766e35eb1455edb6f341165e27b137a036b6"
+    },
+    {
+      "path": "g1_23dof_rev_1_0.xml",
+      "digest": "sha256:8ca62fcccdca91a431ca04f1a42f9c2fda241fdd5e13411168dc82de00f978de"
+    },
+    {
+      "path": "g1_29dof.xml",
+      "digest": "sha256:dfcfd8b41d0980695d0e75d76fdfd9965f71431a1c67afc31c8dbe730eb66c72"
+    },
+    {
+      "path": "g1_29dof_lock_waist.xml",
+      "digest": "sha256:59791f27960982d9eb6164309fcd235561258181dd0ca510988a3f37444e59e4"
+    },
+    {
+      "path": "g1_29dof_lock_waist_rev_1_0.xml",
+      "digest": "sha256:cc65e483cbe1f2a74d8e66e32f44e5ecc758a6ab163f2e9deaaf84c5602113e3"
+    },
+    {
+      "path": "g1_29dof_rev_1_0.xml",
+      "digest": "sha256:165fa7a5275745e45fa25e1bc78010c1055d81bb81c013b3c7bc8b9347a3b9c3"
+    },
+    {
+      "path": "g1_29dof_with_hand.xml",
+      "digest": "sha256:7b73b894c01c0be42eb8b7091ef9a3f94050b8243ebb25b4f2d3f387817b57bc"
+    },
+    {
+      "path": "g1_29dof_with_hand_rev_1_0.xml",
+      "digest": "sha256:77c98e7d34e428c6cdbd1e0d665e989cbc43bf17abb8a7c048494b4bc51ead88"
+    },
+    {
+      "path": "g1_dual_arm.xml",
+      "digest": "sha256:741aa797dd1a58298f76da6980503fc9f47036ed21725742cbd4121eed230141"
+    },
+    {
+      "path": "images/g1_23dof.png",
+      "digest": "sha256:8cd8db7c7abd7a7123cc1bc702e9a7aefb22ac18e8a5b52745b7b60cd371e1d3"
+    },
+    {
+      "path": "images/g1_29dof.png",
+      "digest": "sha256:9d7d6c0755b6eadf2386d476cc64137f217f16ea2f7c8e0e06daf0d8e00e60ea"
+    },
+    {
+      "path": "images/g1_29dof_with_hand.png",
+      "digest": "sha256:8f2a8f66138f13a2ce1e92b1155f16c2428ebcd59786b8e47a9099326ce7e969"
+    },
+    {
+      "path": "images/g1_dual_arm.png",
+      "digest": "sha256:e8d427240c35ac5dd012a4bf4fc52dabe8bddd476a883ae9364d05fc3e8b85ee"
+    },
+    {
+      "path": "meshes/head_link.STL",
+      "digest": "sha256:005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411"
+    },
+    {
+      "path": "meshes/left_ankle_pitch_link.STL",
+      "digest": "sha256:d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d"
+    },
+    {
+      "path": "meshes/left_ankle_roll_link.STL",
+      "digest": "sha256:c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f"
+    },
+    {
+      "path": "meshes/left_elbow_link.STL",
+      "digest": "sha256:fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3"
+    },
+    {
+      "path": "meshes/left_hand_index_0_link.STL",
+      "digest": "sha256:6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892"
+    },
+    {
+      "path": "meshes/left_hand_index_1_link.STL",
+      "digest": "sha256:9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06"
+    },
+    {
+      "path": "meshes/left_hand_middle_0_link.STL",
+      "digest": "sha256:6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892"
+    },
+    {
+      "path": "meshes/left_hand_middle_1_link.STL",
+      "digest": "sha256:9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06"
+    },
+    {
+      "path": "meshes/left_hand_palm_link.STL",
+      "digest": "sha256:23a486b75bd78a9bf03cec25d84d87f97f3dae038cf21a743b6d469b337e4004"
+    },
+    {
+      "path": "meshes/left_hand_thumb_0_link.STL",
+      "digest": "sha256:a90c721661c0622685488a3c74d1e122c7da89242d3a1daef75edb83422d05e0"
+    },
+    {
+      "path": "meshes/left_hand_thumb_1_link.STL",
+      "digest": "sha256:445c54a45bc13ce36001556f66bc0f49c83cb40321205ae4d676bb2874325684"
+    },
+    {
+      "path": "meshes/left_hand_thumb_2_link.STL",
+      "digest": "sha256:3d8dbe5085acfc213d21aa8b0782e89cd79084e9678f3a85fc7b04a86b029db5"
+    },
+    {
+      "path": "meshes/left_hip_pitch_link.STL",
+      "digest": "sha256:4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4"
+    },
+    {
+      "path": "meshes/left_hip_roll_link.STL",
+      "digest": "sha256:91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf"
+    },
+    {
+      "path": "meshes/left_hip_yaw_link.STL",
+      "digest": "sha256:a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b"
+    },
+    {
+      "path": "meshes/left_knee_link.STL",
+      "digest": "sha256:8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477"
+    },
+    {
+      "path": "meshes/left_rubber_hand.STL",
+      "digest": "sha256:cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe"
+    },
+    {
+      "path": "meshes/left_shoulder_pitch_link.STL",
+      "digest": "sha256:f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52"
+    },
+    {
+      "path": "meshes/left_shoulder_roll_link.STL",
+      "digest": "sha256:fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88"
+    },
+    {
+      "path": "meshes/left_shoulder_yaw_link.STL",
+      "digest": "sha256:1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e"
+    },
+    {
+      "path": "meshes/left_wrist_pitch_link.STL",
+      "digest": "sha256:b251d8e05047f695d0f536cd78c11973cfa4e78d08cfe82759336cc3471de3a9"
+    },
+    {
+      "path": "meshes/left_wrist_roll_link.STL",
+      "digest": "sha256:edc387c9a0ba8c2237e9b296d32531426fabeb6f53e58df45c76106bca74148c"
+    },
+    {
+      "path": "meshes/left_wrist_roll_rubber_hand.STL",
+      "digest": "sha256:e81030abd023bd9e4a308ef376d814a2c12d684d8a7670c335bbd5cd7809c909"
+    },
+    {
+      "path": "meshes/left_wrist_yaw_link.STL",
+      "digest": "sha256:83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b"
+    },
+    {
+      "path": "meshes/logo_link.STL",
+      "digest": "sha256:8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b"
+    },
+    {
+      "path": "meshes/pelvis.STL",
+      "digest": "sha256:5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31"
+    },
+    {
+      "path": "meshes/pelvis_contour_link.STL",
+      "digest": "sha256:5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420"
+    },
+    {
+      "path": "meshes/right_ankle_pitch_link.STL",
+      "digest": "sha256:15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9"
+    },
+    {
+      "path": "meshes/right_ankle_roll_link.STL",
+      "digest": "sha256:4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5"
+    },
+    {
+      "path": "meshes/right_elbow_link.STL",
+      "digest": "sha256:1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab"
+    },
+    {
+      "path": "meshes/right_hand_index_0_link.STL",
+      "digest": "sha256:12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d"
+    },
+    {
+      "path": "meshes/right_hand_index_1_link.STL",
+      "digest": "sha256:c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d"
+    },
+    {
+      "path": "meshes/right_hand_middle_0_link.STL",
+      "digest": "sha256:12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d"
+    },
+    {
+      "path": "meshes/right_hand_middle_1_link.STL",
+      "digest": "sha256:c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d"
+    },
+    {
+      "path": "meshes/right_hand_palm_link.STL",
+      "digest": "sha256:86c0b231cc44477d64a6493e5a427ba16617a00738112dd187c652675b086fb9"
+    },
+    {
+      "path": "meshes/right_hand_thumb_0_link.STL",
+      "digest": "sha256:544298d0ea1088f5b276a10cc6a6a9e533efdd91594955fdc956c46211d07f83"
+    },
+    {
+      "path": "meshes/right_hand_thumb_1_link.STL",
+      "digest": "sha256:0a9a820da8dd10f298778b714f1364216e8a5976f4fd3a05689ea26327d44bf6"
+    },
+    {
+      "path": "meshes/right_hand_thumb_2_link.STL",
+      "digest": "sha256:3f1bfb37668e8f61801c8d25f171fa1949e08666be86c67acad7e0079937cc45"
+    },
+    {
+      "path": "meshes/right_hip_pitch_link.STL",
+      "digest": "sha256:e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6"
+    },
+    {
+      "path": "meshes/right_hip_roll_link.STL",
+      "digest": "sha256:4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6"
+    },
+    {
+      "path": "meshes/right_hip_yaw_link.STL",
+      "digest": "sha256:e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668"
+    },
+    {
+      "path": "meshes/right_knee_link.STL",
+      "digest": "sha256:63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8"
+    },
+    {
+      "path": "meshes/right_rubber_hand.STL",
+      "digest": "sha256:99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67"
+    },
+    {
+      "path": "meshes/right_shoulder_pitch_link.STL",
+      "digest": "sha256:24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02"
+    },
+    {
+      "path": "meshes/right_shoulder_roll_link.STL",
+      "digest": "sha256:962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81"
+    },
+    {
+      "path": "meshes/right_shoulder_yaw_link.STL",
+      "digest": "sha256:a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5"
+    },
+    {
+      "path": "meshes/right_wrist_pitch_link.STL",
+      "digest": "sha256:d22f8f3b3127f15a63e5be1ee273cd5075786c3142f1c3d9f76cbf43d2a26477"
+    },
+    {
+      "path": "meshes/right_wrist_roll_link.STL",
+      "digest": "sha256:a7ee9212ff5b94d6cb7f52bb1bbf3f352194d5b598acff74f4c77d340c5b344f"
+    },
+    {
+      "path": "meshes/right_wrist_roll_rubber_hand.STL",
+      "digest": "sha256:0729aff1ac4356f9314de13a46906267642e58bc47f0d8a7f17f6590a6242ccf"
+    },
+    {
+      "path": "meshes/right_wrist_yaw_link.STL",
+      "digest": "sha256:bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6"
+    },
+    {
+      "path": "meshes/torso_constraint_L_link.STL",
+      "digest": "sha256:82be7f93e85b3d303a1d1e1847e2c916939bd61c424ed1ebd28691ec33909dd1"
+    },
+    {
+      "path": "meshes/torso_constraint_L_rod_link.STL",
+      "digest": "sha256:c10de1effa7ea797ac268006aa2a739036c7e1f326b2012d711ee2c20c5a6e96"
+    },
+    {
+      "path": "meshes/torso_constraint_R_link.STL",
+      "digest": "sha256:54ded433a3a0c76027365856fdbd55215643de88846f7d436598a4071e682725"
+    },
+    {
+      "path": "meshes/torso_constraint_R_rod_link.STL",
+      "digest": "sha256:cb83fd38a9f06c99e3f301c70f12d94ae770a8f0cf9501f83580a27f908990b4"
+    },
+    {
+      "path": "meshes/torso_link.STL",
+      "digest": "sha256:e96d023f0368a4e3450b86ca5d4f10227d8141156a373e7da8cb3c93266523e0"
+    },
+    {
+      "path": "meshes/torso_link_23dof_rev_1_0.STL",
+      "digest": "sha256:3cd0d56fde14b73c1623304684805029971c4f84b596f9914e823ca70a107fd2"
+    },
+    {
+      "path": "meshes/torso_link_rev_1_0.STL",
+      "digest": "sha256:11ddb46f2098efbbd8816b1d65893632d8e78be936376c7cdcd6771899ccc723"
+    },
+    {
+      "path": "meshes/waist_constraint_L.STL",
+      "digest": "sha256:8ebafdcb4de6871113f0ca2c356618d6e46b1d50f6c0bf9e37f47b9d8e100d99"
+    },
+    {
+      "path": "meshes/waist_constraint_R.STL",
+      "digest": "sha256:791902a291ffbd35ab97383b7b44ea5d975de7c80eef838797c970790b382ca9"
+    },
+    {
+      "path": "meshes/waist_roll_link.STL",
+      "digest": "sha256:34f0aa73f41131230be4d25876c944fdf6c24d62553f199ff8b980c15e8913df"
+    },
+    {
+      "path": "meshes/waist_roll_link_rev_1_0.STL",
+      "digest": "sha256:b67c347a05abc3e8ddae600d98a082bee273bb39f8e651647708b0a7140a8a97"
+    },
+    {
+      "path": "meshes/waist_support_link.STL",
+      "digest": "sha256:1fae9e1bb609848a1667d32eed8d6083ae443538a306843056a2a660f1b2926a"
+    },
+    {
+      "path": "meshes/waist_yaw_link.STL",
+      "digest": "sha256:2883f20e03f09b669b5b4ce10677ee6b5191c0934b584d7cbaef2d0662856ffb"
+    },
+    {
+      "path": "meshes/waist_yaw_link_rev_1_0.STL",
+      "digest": "sha256:ec6db442b11f25eed898b5add07940c85d804f300de24dcbd264ccd8be7d554c"
+    },
+    {
+      "path": "scene.xml",
+      "digest": "sha256:482d49902ca2b9fdc49d84ef5d8779fa69d66bc53ef440b4bf50079d1bac9995"
+    }
+  ],
+  "model_digest": "sha256:499b7cd52ac7a4c74c320a611b9145f56cabb32fdc1b0492922a5e9028470ee0",
+  "local_modifications": [
+    {
+      "path": "scene.xml",
+      "reason": "At compile time (not on disk): timestep set to the policy's; PD torque computed in Python each physics step, as in the authors' deploy loop"
+    }
+  ],
+  "actuation": {
+    "model": "external_actuator_model",
+    "library": "PD torque in Python (numpy), as in the authors' MuJoCo deploy loop",
+    "matches_policy_training": "UNVERIFIED",
+    "notes": "kp [100.0, 100.0, 100.0, 150.0, 40.0, 40.0, 100.0, 100.0, 100.0, 150.0, 40.0, 40.0], kd [2.0, 2.0, 2.0, 4.0, 2.0, 2.0, 2.0, 2.0, 2.0, 4.0, 2.0, 2.0], action scale 0.25; sim-to-sim from the authors' trainer"
+  },
+  "frames": {
+    "root_body": "pelvis",
+    "forward_axis": "+x",
+    "up_axis": "+z"
+  },
+  "timing": {
+    "physics_timestep_s": 0.002,
+    "control_decimation": 10
+  },
+  "joints": [
+    {
+      "name": "left_hip_pitch_joint",
+      "range_rad": [
+        -2.5307,
+        2.8798
+      ]
+    },
+    {
+      "name": "left_hip_roll_joint",
+      "range_rad": [
+        -0.5236,
+        2.9671
+      ]
+    },
+    {
+      "name": "left_hip_yaw_joint",
+      "range_rad": [
+        -2.7576,
+        2.7576
+      ]
+    },
+    {
+      "name": "left_knee_joint",
+      "range_rad": [
+        -0.0873,
+        2.8798
+      ]
+    },
+    {
+      "name": "left_ankle_pitch_joint",
+      "range_rad": [
+        -0.8727,
+        0.5236
+      ]
+    },
+    {
+      "name": "left_ankle_roll_joint",
+      "range_rad": [
+        -0.2618,
+        0.2618
+      ]
+    },
+    {
+      "name": "right_hip_pitch_joint",
+      "range_rad": [
+        -2.5307,
+        2.8798
+      ]
+    },
+    {
+      "name": "right_hip_roll_joint",
+      "range_rad": [
+        -2.9671,
+        0.5236
+      ]
+    },
+    {
+      "name": "right_hip_yaw_joint",
+      "range_rad": [
+        -2.7576,
+        2.7576
+      ]
+    },
+    {
+      "name": "right_knee_joint",
+      "range_rad": [
+        -0.0873,
+        2.8798
+      ]
+    },
+    {
+      "name": "right_ankle_pitch_joint",
+      "range_rad": [
+        -0.8727,
+        0.5236
+      ]
+    },
+    {
+      "name": "right_ankle_roll_joint",
+      "range_rad": [
+        -0.2618,
+        0.2618
+      ]
+    }
+  ],
+  "actuators": [
+    {
+      "name": "left_hip_pitch_joint",
+      "joint": "left_hip_pitch_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "left_hip_roll_joint",
+      "joint": "left_hip_roll_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "left_hip_yaw_joint",
+      "joint": "left_hip_yaw_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "left_knee_joint",
+      "joint": "left_knee_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "left_ankle_pitch_joint",
+      "joint": "left_ankle_pitch_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "left_ankle_roll_joint",
+      "joint": "left_ankle_roll_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "right_hip_pitch_joint",
+      "joint": "right_hip_pitch_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "right_hip_roll_joint",
+      "joint": "right_hip_roll_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "right_hip_yaw_joint",
+      "joint": "right_hip_yaw_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "right_knee_joint",
+      "joint": "right_knee_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "right_ankle_pitch_joint",
+      "joint": "right_ankle_pitch_joint",
+      "kind": "torque"
+    },
+    {
+      "name": "right_ankle_roll_joint",
+      "joint": "right_ankle_roll_joint",
+      "kind": "torque"
+    }
+  ],
+  "sensors": [],
+  "reset_poses": {
+    "default": {
+      "source": "explicit_qpos"
+    }
+  },
+  "physical": {
+    "total_mass_kg": 32.1069,
+    "nominal_base_height_m": 0.793,
+    "measured_from": "total mass from the compiled model; nominal pelvis height: spawn height of the authors' deploy loop region (settles near 0.77 m)"
+  },
+  "collision": {
+    "pushable_bodies": [
+      "pelvis"
+    ],
+    "foot_bodies": [
+      "left_ankle_roll_link",
+      "right_ankle_roll_link"
+    ],
+    "notes": "Collision meshes on every link; four contact spheres per foot"
+  },
+  "bounds_profile": {
+    "max_external_force_n": 300.0,
+    "max_impulse_n_s": 60.0,
+    "ground_friction_mu_range": [
+      0.05,
+      1.5
+    ],
+    "max_payload_kg": 10.0,
+    "max_slope_rad": 0.3,
+    "gravity_magnitude_range_mps2": [
+      1.0,
+      15.0
+    ],
+    "max_command": {
+      "forward_mps": 1.0,
+      "lateral_mps": 0.5,
+      "yaw_rate_radps": 1.0
+    },
+    "rationale": "PLACEHOLDERS (M-21). Commands within the policy's training range (+/-1 m/s, +/-1 rad/s; lateral kept to 0.5). Force and payload scaled to a 32 kg humanoid (300 N, 10 kg), like other G1 stress tests. Re-measure with a margin scan."
+  },
+  "fall_detector": {
+    "fall_detector_id": "unitree-g1-v1",
+    "max_tilt_rad": 0.7854,
+    "min_base_height_m": 0.45,
+    "illegal_contact_bodies": [],
+    "confirm_time_s": 0.1,
+    "recovery_stable_time_s": 0.5,
+    "recovery_tilt_rad": 0.4363,
+    "recovery_min_base_height_m": 0.65,
+    "threshold_source": "PLACEHOLDERS (M-21): pelvis nominally at 0.77 m while walking; 45 deg tilt or pelvis below 0.45 m = down. This policy has no get-up behaviour, so a fall usually ends the trial."
+  }
+}

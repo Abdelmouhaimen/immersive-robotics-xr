@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "contact_mapping_id": "bench-v1-draft",
+  "version": "0.1.0",
+  "method": "virtual_coupled_proxy",
+  "description": "Draft parameters for a bounded proxy coupled to tracked hand and controller points. Not calibrated.",
+  "proxies": [
+    {
+      "proxy_id": "right-palm",
+      "source": "hand",
+      "attach_to": "palm",
+      "shape": "sphere",
+      "size_m": [
+        0.03
+      ],
+      "mass_kg": 0.05,
+      "friction_mu": 0.8
+    },
+    {
+      "proxy_id": "right-controller",
+      "source": "controller",
+      "attach_to": "grip",
+      "shape": "sphere",
+      "size_m": [
+        0.03
+      ],
+      "mass_kg": 0.05,
+      "friction_mu": 0.8
+    }
+  ],
+  "coupling": {
+    "stiffness_n_per_m": 200,
+    "damping_n_s_per_m": 8,
+    "max_force_n": 5
+  },
+  "safety": {
+    "max_target_speed_mps": 1.0,
+    "teleport_distance_m": 0.3,
+    "tracking_loss_hold_s": 0.1,
+    "stale_input_s": 0.1
+  },
+  "calibration": {
+    "status": "UNCALIBRATED",
+    "evidence": "No calibration test has been run."
+  }
+}

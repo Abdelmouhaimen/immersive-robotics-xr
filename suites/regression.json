@@ -1,0 +1,819 @@
+{
+  "schema": "irsp-suite/1",
+  "suite_id": "regression",
+  "role": "regression",
+  "title": "Regression suite: 14 Microduck stress scenarios",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "scenarios": [
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-push-right-3",
+      "title": "Push from the right, 3 N",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "push",
+          "type": "force_pulse",
+          "label": "push from the right",
+          "body": "trunk_base",
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "direction_frame": "robot_heading",
+          "magnitude_n": 3,
+          "start_s": 3.0,
+          "duration_s": 0.2
+        }
+      ],
+      "duration_s": 8.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ],
+        "perturbation_start_jitter_s": 0.5
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:4a7767d6e61712fee1feb4f0c3bcb66c939525149488d198a929466d7f09f3ba",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-push-right-5",
+      "title": "Push from the right, 5 N",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "push",
+          "type": "force_pulse",
+          "label": "push from the right",
+          "body": "trunk_base",
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "direction_frame": "robot_heading",
+          "magnitude_n": 5,
+          "start_s": 3.0,
+          "duration_s": 0.2
+        }
+      ],
+      "duration_s": 8.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ],
+        "perturbation_start_jitter_s": 0.5
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:184221ef47aaeab96582b309167bb393bb89a1a69d1941ec15aa567ecaec50e7",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-push-right-7",
+      "title": "Push from the right, 7 N",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "push",
+          "type": "force_pulse",
+          "label": "push from the right",
+          "body": "trunk_base",
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "direction_frame": "robot_heading",
+          "magnitude_n": 7,
+          "start_s": 3.0,
+          "duration_s": 0.2
+        }
+      ],
+      "duration_s": 8.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ],
+        "perturbation_start_jitter_s": 0.5
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:d1f48d498458964ea603560c0aee0306d004cca12d03676962c848591868c442",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-push-left-5",
+      "title": "Push from the left, 5 N",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "push",
+          "type": "force_pulse",
+          "label": "push from the left",
+          "body": "trunk_base",
+          "direction": [
+            0,
+            -1,
+            0
+          ],
+          "direction_frame": "robot_heading",
+          "magnitude_n": 5,
+          "start_s": 3.0,
+          "duration_s": 0.2
+        }
+      ],
+      "duration_s": 8.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ],
+        "perturbation_start_jitter_s": 0.5
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:c188de9efdab4c55cc8e678cbfafdef175f6bffff55ecc764734a3935855a3ae",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-push-behind-5",
+      "title": "Push from behind, 5 N",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "push",
+          "type": "force_pulse",
+          "label": "push from the behind",
+          "body": "trunk_base",
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "direction_frame": "robot_heading",
+          "magnitude_n": 5,
+          "start_s": 3.0,
+          "duration_s": 0.2
+        }
+      ],
+      "duration_s": 8.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ],
+        "perturbation_start_jitter_s": 0.5
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:72cccca1a3a835c19550a4f3a3b38d5af4a934e08ae85aedb3a10f361f8b648c",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-push-front-5",
+      "title": "Push from the front, 5 N",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "push",
+          "type": "force_pulse",
+          "label": "push from the front",
+          "body": "trunk_base",
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "direction_frame": "robot_heading",
+          "magnitude_n": 5,
+          "start_s": 3.0,
+          "duration_s": 0.2
+        }
+      ],
+      "duration_s": 8.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ],
+        "perturbation_start_jitter_s": 0.5
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:3990f67be16e0c1ace177b46fabd1ebe444f8946ecae0f02f13ab64d29f4d3a0",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-wet-push-3",
+      "title": "Wet floor (mu 0.3) and a 3 N push",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 0.3
+        }
+      },
+      "perturbations": [
+        {
+          "id": "push",
+          "type": "force_pulse",
+          "label": "push from the right",
+          "body": "trunk_base",
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "direction_frame": "robot_heading",
+          "magnitude_n": 3,
+          "start_s": 3.0,
+          "duration_s": 0.2
+        }
+      ],
+      "duration_s": 8.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ],
+        "perturbation_start_jitter_s": 0.5
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:6d65f155987c9236dac78edc5b2f42e61aeea91f4f4e46ffcb8615348b3e577f",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-ice-ahead",
+      "title": "Icy patch ahead (mu 0.05)",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "ice",
+          "type": "ice_patch",
+          "center_m": [
+            0.45,
+            0.0
+          ],
+          "size_m": [
+            0.5,
+            1.0
+          ],
+          "friction_mu": 0.05
+        }
+      ],
+      "duration_s": 12.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ]
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:354377ccaf2c53fcb2188cfd5a6df7c7c47765fc26f4812d0b813c3fdf35ea6e",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-backpack",
+      "title": "200 g backpack",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "bp",
+          "type": "payload",
+          "body": "trunk_base",
+          "mass_kg": 0.2,
+          "offset_body_m": [
+            -0.02,
+            0.0,
+            0.03
+          ]
+        }
+      ],
+      "duration_s": 12.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ]
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:71bf61951ebd9c39cbbd552e630d8947911323d1883d6ba3a0422c653cd44dc6",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-slope",
+      "title": "Walking on a 0.1 rad slope (gravity tilt)",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0,
+          "slope_pitch_rad": 0.1
+        }
+      },
+      "perturbations": [],
+      "duration_s": 12.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ]
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:50dc2720af8ca4c8e084ac457691ff38167996ab7723f509af2e33d03dd34554",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-degraded",
+      "title": "Motors 60 % + 40 ms latency",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "m",
+          "type": "actuator_scale",
+          "actuators": [
+            "all"
+          ],
+          "strength_scale": 0.6
+        },
+        {
+          "id": "l",
+          "type": "action_delay",
+          "delay_control_steps": 2
+        }
+      ],
+      "duration_s": 12.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ]
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:0167ab6add3e2bd2a6f9c66c5451321cc21e2de820bc46114bf714a4222b9be0",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-sensors",
+      "title": "IMU bias 0.08 rad + encoder offset 0.03 rad",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "imu",
+          "type": "imu_bias",
+          "roll_rad": 0.08,
+          "pitch_rad": 0.0
+        },
+        {
+          "id": "enc",
+          "type": "encoder_offset",
+          "joints": [
+            "all"
+          ],
+          "offset_rad": 0.03
+        }
+      ],
+      "duration_s": 12.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ]
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:a41c141e76a3d9177a4126b6a106294001c9fe488343fb610be7f4d768f67c7e",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-joint-friction",
+      "title": "Joint friction x3",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.0
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "jf",
+          "type": "joint_friction",
+          "scale": 3.0
+        }
+      ],
+      "duration_s": 12.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ]
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:d091d3524aa6a3399367a6e8fbcd47d78c358d170308a49e71a5498293700669",
+        "messages": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "reg-turn-push",
+      "title": "Turning walk + 4 N push",
+      "generated_by": {
+        "author_kind": "human",
+        "author_id": "irsp-suite-builder",
+        "created_at": "2026-11-22T00:00:00Z"
+      },
+      "robot": {
+        "robot_model_id": "microduck",
+        "policy_id": "velstand",
+        "task": "walk",
+        "command": {
+          "forward_mps": 0.2,
+          "lateral_mps": 0.0,
+          "yaw_rate_radps": 0.8
+        }
+      },
+      "environment": {
+        "ground": {
+          "friction_mu": 1.0
+        }
+      },
+      "perturbations": [
+        {
+          "id": "push",
+          "type": "force_pulse",
+          "label": "push from the right",
+          "body": "trunk_base",
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "direction_frame": "robot_heading",
+          "magnitude_n": 4,
+          "start_s": 3.0,
+          "duration_s": 0.2
+        }
+      ],
+      "duration_s": 8.0,
+      "randomization": {
+        "initial_yaw_rad_range": [
+          -3.1416,
+          3.1416
+        ],
+        "perturbation_start_jitter_s": 0.5
+      },
+      "outcome": {
+        "stop_on_fall": false
+      },
+      "validation": {
+        "status": "valid",
+        "compiler_version": "irsp-scenario-compiler/0.1.0",
+        "bounds_profile_digest": "sha256:424167a2998e6befb0be15d3f1659720b6ab88bc2200fe79c3867953ad8dccb9",
+        "spec_digest": "sha256:80c1b9e53e617d1f8afb3417742468199a763b2b280269b103540d753153525b",
+        "messages": []
+      }
+    }
+  ],
+  "digest": "sha256:fcf3343472329fd7551c6a6a35eade1fe0bde29e6571c5d6ec90f8ec44ef9471"
+}

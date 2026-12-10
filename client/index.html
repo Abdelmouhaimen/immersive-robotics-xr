@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robot test bench (working name)</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1' y='1' width='14' height='14' rx='4' fill='%232a55c9'/><circle cx='8' cy='6' r='2.2' fill='white'/><rect x='6.6' y='9' width='2.8' height='4' rx='1' fill='white'/></svg>" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.2" /><rect x="6.6" y="9" width="2.8" height="4" rx="1" /></svg></span>
+        <div><b>Robot test bench</b><small>working name · simulated Microduck · MuJoCo physics</small></div>
+      </div>
+      <label class="robot-pick" title="Which simulated robot the Test and Live bench workspaces use">Robot <select id="robot-pick"><option value="microduck">Microduck</option></select></label>
+      <nav class="nav" id="nav" aria-label="Workspaces">
+        <button data-ws="test" class="on">Test</button>
+        <button data-ws="live">Live bench</button>
+        <button data-ws="probing">Probing</button>
+        <button data-ws="challenge">Challenge</button>
+        <button data-ws="audit">Audit</button>
+        <button data-ws="policies">Policies</button>
+        <button data-ws="protocol">Protocol</button>
+      </nav>
+      <div class="topstatus">
+        <span id="prov-openai" class="prov off" title="Scenario author, vision, probing, challenge, audit"><i></i>OpenAI</span>
+        <span id="prov-dg" class="prov off" title="Speech in and out"><i></i>Deepgram</span>
+        <span id="ledger" class="usage" title="Provider usage today">—</span>
+        <button id="about-btn" class="about-btn" title="Licences, attributions and what this tool does and does not claim">About</button>
+      </div>
+    </header>
+
+    <main class="app" id="app">
+      <!-- ============================================================ left: the current workspace -->
+      <aside class="side">
+
+        <!-- TEST -->
+        <section class="ws on" data-ws="test">
+          <div class="ws-body">
+            <div class="ws-head"><h1>Test the robot</h1><p>Describe a disturbance, check every number, then run it on many seeds. Every result comes from the physics engine.</p></div>
+
+            <div class="step">
+              <div class="step-h"><span class="num">1</span>Describe the disturbance</div>
+              <div class="composer" id="composer">
+                <textarea id="ask" rows="3" placeholder="e.g. Shove it from the left with 6 newtons while it walks on a wet floor"></textarea>
+                <div class="composer-bar">
+                  <button id="mic" class="btn tool" title="Speak your test (Deepgram)"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg><span>Speak</span></button>
+                  <label class="btn tool" for="place-file" title="Photo of a place: a vision model estimates friction, slope and steps as ranges"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-9 9" /></svg><span>Photo</span></label>
+                  <input type="file" id="place-file" accept="image/jpeg,image/png,image/webp" hidden />
+                  <span class="grow"></span>
+                  <button id="propose" class="btn soft" title="Ctrl+Enter">Propose<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+                </div>
+              </div>
+              <div id="author-note" class="note"></div>
+              <div id="place-out"></div>
+              <details class="examples" id="examples-box">
+                <summary>Start from an example</summary>
+                <div id="examples" class="ex-list"></div>
+              </details>
+            </div>
+
+            <div class="step">
+              <div class="step-h"><span class="num">2</span>Check the numbers<span class="step-hint">every value is editable</span></div>
+              <div id="review" class="review"></div>
+              <div id="reject" class="reject"></div>
+            </div>
+
+            <div class="step">
+              <div class="step-h"><span class="num">3</span>Find the threshold<span class="step-hint">optional</span></div>
+              <p class="hint">Knock-down rate across 8 values of one number, 16 seeds each.</p>
+              <div class="inline">
+                <select id="margin-param" title="Value to sweep"></select>
+                <button id="margin" class="btn">Sweep</button>
+              </div>
+            </div>
+          </div>
+          <div class="ws-foot">
+            <div class="runopts">
+              <div class="field-inline"><span>Seeds</span><div class="seg" id="seeds" data-value="16"><button data-v="8">8</button><button data-v="16" class="on">16</button><button data-v="32">32</button></div></div>
+              <div class="field-inline grow"><span>Compare</span><select id="compare" title="Run a second policy on the same seeds"></select></div>
+            </div>
+            <button id="run" class="btn primary block">Run in simulation</button>
+          </div>
+        </section>
+
+        <!-- LIVE BENCH -->
+        <section class="ws" data-ws="live">
+          <div class="ws-body">
+            <div class="ws-head"><h1>Live bench</h1><p>The robot walks live on this computer; the page only draws it. Push it and watch it recover.</p></div>
+            <div class="step xr-step">
+              <div class="step-h">Headset<span class="step-hint" id="xr-mapping"></span></div>
+              <button id="xr-enter" class="btn primary block-sm" disabled><svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-3.2l-2-2.6a1.6 1.6 0 0 0-2.6 0l-2 2.6H5.5A2.5 2.5 0 0 1 3 14.5z" /></svg><span>Enter VR</span></button>
+              <button id="xr-enter-mr" class="btn block-sm" disabled title="Mixed reality: the robot on a real table in your room (the room is shown, not simulated)">Enter MR (passthrough)</button>
+              <p id="xr-status" class="hint">Checking for WebXR…</p>
+              <div id="xr-link" class="xr-link"></div>
+              <div id="xr-spots" class="ob-list"></div>
+              <details id="xr-quest" class="advanced"><summary>Open this bench on a Quest</summary><div id="xr-quest-body" class="xr-quest"></div></details>
+            </div>
+            <div class="step">
+              <div class="step-h">Robots</div>
+              <div class="field"><label for="sb-a">A</label><select id="sb-a"></select></div>
+              <div class="field"><label for="sb-b">B <span class="muted">(optional, same start)</span></label><select id="sb-b"><option value="">— none —</option></select></div>
+              <button id="sb-start" class="btn block-sm">Restart session</button>
+            </div>
+            <div class="step">
+              <div class="step-h">Command</div>
+              <div class="slider"><label>Walk</label><input id="sb-vx" type="range" min="-0.4" max="0.4" step="0.05" value="0" /><output id="sb-vx-v">0.00 m/s</output></div>
+              <div class="slider"><label>Turn</label><input id="sb-wz" type="range" min="-1" max="1" step="0.1" value="0" /><output id="sb-wz-v">0.0 rad/s</output></div>
+            </div>
+            <div class="step">
+              <div class="step-h">Push</div>
+              <p class="hint">Drag a robot in the view to push it (60 N per metre of drag, capped at 15 N and 3 N·s per drag), or use a quick push from a side.</p>
+              <div class="pushpad">
+                <div class="compass">
+                  <button data-side="front" class="c-n" title="Push from the front (it goes backwards)">front<i>↓</i></button>
+                  <button data-side="left" class="c-w" title="Push from its left (it goes right)">left<i>→</i></button>
+                  <span class="c-c" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.2" /><rect x="10" y="13.5" width="4" height="6" rx="1.4" /><path d="M12 2.5v2" /></svg></span>
+                  <button data-side="right" class="c-e" title="Push from its right (it goes left)"><i>←</i>right</button>
+                  <button data-side="behind" class="c-s" title="Push from behind (it goes forward)"><i>↑</i>behind</button>
+                </div>
+                <div class="pushopts">
+                  <label>Force</label>
+                  <div class="unit-input"><input id="sb-mag" type="number" value="6" min="0.5" max="15" step="0.5" /><span>N</span></div>
+                  <span class="hint">for 0.2 s</span>
+                  <label class="mt">Drag budget</label>
+                  <span class="budget" title="Impulse delivered by the current drag; release to refill"><i id="sb-budget"></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-h">Ask the bench<span class="step-hint" id="ob-limits"></span></div>
+              <div class="ob-row"><input id="ob-text" type="text" placeholder="a ball in my right hand · moon gravity · make the floor slippery" /><button id="ob-propose" class="btn small">Propose</button></div>
+              <div class="presets" id="ob-presets"><button data-t="a ball in my right hand">Ball in right hand</button><button data-t="a ball in front of the robot">Ball on the bench</button><button data-t="a 200 g box 20 cm in front of the robot">Box</button><button data-t="remove everything">Clear objects</button><button data-t="moon gravity">Moon gravity</button><button data-t="make the floor slippery">Slippery floor</button><button data-t="reset the environment">Normal world</button><button data-t="a stick in front of the robot">Stick</button><button data-t="walk in a circle of 1 m diameter">Circle 1 m</button><button data-t="turn 90 degrees left">Turn 90°</button><button data-t="stand still">Stand still</button><button data-t="test this">Test this</button><button data-t="retrain on this">Retrain on this</button></div>
+              <p id="env-now" class="hint mono small"></p>
+              <div id="ob-proposal"></div>
+              <div id="ob-list" class="ob-list"></div>
+              <p id="ob-msg" class="hint">Spawn a ball, box, can or stick. In VR: pinch (hands) or squeeze the grip (controllers) near it to hold it; open to throw. The throw speed is the simulated hand's, capped. Hits on the robot are listed with estimated forces.</p>
+            </div>
+            <div class="step">
+              <div class="step-h">Control panels<span class="step-hint">simulation only · reviewed actions</span></div>
+              <p class="hint">Describe a panel; it can only use actions the installed simulation drivers declare. Dry run, then arm it yourself. Emergency stop disarms every panel.</p>
+              <div class="ob-row"><input id="pn-text" type="text" placeholder="a slider for walking speed and buttons to push it left and right" /><button id="pn-propose" class="btn small">Propose</button></div>
+              <div id="pn-list"></div>
+            </div>
+            <div class="step">
+              <div class="step-h">Recording<span class="step-hint" id="cap-notice">capture-notice@1.0 · stays on this computer</span></div>
+              <p class="hint">Records how you move, only between Record and Stop, for a dataset kept on this computer until you delete it. Head position and direction (not your face or eyes; the headset does not provide them). No video, no audio. Raw human motion, not robot actions.</p>
+              <div class="cap-scopes">
+                <label><input type="checkbox" data-scope="head_pose" checked /> Head position and direction</label>
+                <label><input type="checkbox" data-scope="hand_joints" checked /> Hand joints</label>
+                <label><input type="checkbox" data-scope="controller_pose" checked /> Controller positions and buttons</label>
+                <label><input type="checkbox" data-scope="sim_events" checked /> What happened in the simulation</label>
+              </div>
+              <div class="ob-row"><input id="cap-subject" type="text" value="p1" maxlength="32" title="A code for the participant, not a name or an email" /><button id="cap-toggle" class="btn small rec">● Record</button></div>
+              <p id="cap-status" class="hint"></p>
+              <div id="cap-list" class="ob-list"></div>
+            </div>
+            <div class="step">
+              <div class="step-h">Hand and controller pushes<span class="step-hint">headset only</span></div>
+              <div class="btnrow trials"><button id="pr-D" class="btn small" title="Demonstration protocol block D: 10 guided trials, robot reset before each, one slow fingertip push per trial">10 hand pushes</button><button id="pr-E" class="btn small" title="Demonstration protocol block E: 10 guided trials with a controller tip">10 controller pushes</button><button id="pr-stop" class="btn small" disabled>Stop trials</button></div>
+              <p id="pr-status" class="hint">Guided trials for the demonstration protocol. Also on the bench in VR: the purple pads.</p>
+              <div id="push-list" class="push-list"><p class="hint">Pushes made with a hand or controller in the headset appear here, with their estimated force.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-h">Session</div>
+              <div class="btnrow"><button id="sb-reset" class="btn">Reset</button><button id="sb-resume" class="btn">Resume</button><button id="sb-save" class="btn" title="Save the session and re-execute it headless to check it reproduces">Save &amp; verify</button></div>
+              <div id="sb-info" class="mono small muted"></div>
+            </div>
+          </div>
+          <div class="ws-foot">
+            <button id="sb-stop" class="btn danger block" title="Esc">Emergency stop <kbd>Esc</kbd></button>
+          </div>
+        </section>
+
+        <!-- PROBING (automated probing; the model-guided search, with single-knob search as an advanced option) -->
+        <section class="ws" data-ws="probing">
+          <div class="ws-body">
+            <div class="ws-head"><h1>Automated probing</h1><p>The model proposes ways the robot might fail. Each idea is searched for the <b>smallest</b> disturbance that knocks it down, then checked on 16 new seeds. Two rounds; the model sees the first round's results.</p></div>
+            <div class="step">
+              <div class="step-h">Goal</div>
+              <textarea id="ap-goal" rows="4">Find the smallest realistic disturbance that knocks Microduck over while it walks around a home.</textarea>
+              <p class="hint">A finding counts only if it knocks the robot down in at least half of 16 new seeds. The summary may only cite numbers from the results.</p>
+            </div>
+            <details class="advanced" id="probe-adv">
+              <summary>Advanced: search one knob</summary>
+              <div class="adv-body">
+                <p class="hint">Searches one value of the scenario currently in <b>Test</b> — <span id="probe-scn" class="ink"></span> — with CMA-ES, then shrinks it. A random search with the same budget runs alongside for comparison.</p>
+                <div class="field"><label for="probe-param">Knob</label><select id="probe-param"></select></div>
+                <div class="grid2">
+                  <div class="field"><label for="probe-lo">Least disturbing</label><input id="probe-lo" type="number" step="0.1" /></div>
+                  <div class="field"><label for="probe-hi">Most disturbing</label><input id="probe-hi" type="number" step="0.1" /></div>
+                  <div class="field"><label for="probe-gen">Generations</label><input id="probe-gen" type="number" value="4" min="1" max="10" /></div>
+                  <div class="field"><label for="probe-pop">Population</label><input id="probe-pop" type="number" value="8" min="4" max="16" /></div>
+                </div>
+                <button id="probe-run" class="btn block-sm">Search this knob</button>
+              </div>
+            </details>
+          </div>
+          <div class="ws-foot"><button id="ap-run" class="btn primary block">Start probing <span class="btn-note">several minutes</span></button></div>
+        </section>
+
+        <!-- CHALLENGE -->
+        <section class="ws" data-ws="challenge">
+          <div class="ws-body">
+            <div class="ws-head"><h1>Matched challenge</h1><p>You and the model each try to knock the robot down with the <b>smallest</b> disturbance, on the same seeds and policy.</p></div>
+            <div class="rule">
+              <div class="rule-f">score = 100 × knock-down rate × (1 − size)</div>
+              <div class="hint">size = the largest disturbance as a fraction of its limit. The model's attack is sealed (SHA-256) before you write yours, and revealed after.</div>
+            </div>
+            <div class="step" id="ch-setup">
+              <div class="step-h">Set up</div>
+              <div class="field-inline"><span>Rounds</span><div class="seg" id="ch-rounds" data-value="3"><button data-v="1">1</button><button data-v="3" class="on">3</button><button data-v="5">5</button></div></div>
+              <label class="switch"><input type="checkbox" id="ch-hard" /><span class="track"></span><span>Hard mode <span class="muted">— the model practises 4 attacks first</span></span></label>
+            </div>
+            <div id="ch-play" class="step" style="display:none">
+              <div class="sealed"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><div><b>The model's attack is sealed</b><code id="ch-commit"></code></div></div>
+              <div class="step-h">Your attack</div>
+              <textarea id="ch-text" rows="3" placeholder="e.g. a 4 newton shove from behind on a slightly slippery floor"></textarea>
+              <button id="ch-submit" class="btn primary block-sm">Submit my attack</button>
+            </div>
+          </div>
+          <div class="ws-foot"><button id="ch-start" class="btn primary block">Start a challenge</button></div>
+        </section>
+
+        <!-- AUDIT -->
+        <section class="ws" data-ws="audit">
+          <div class="ws-body">
+            <div class="ws-head"><h1>Context audit</h1><p>Describe where the robot will work. Hazards that can be expressed as a test are run on the live policy; the rest are listed as not testable. No readiness verdict is given.</p></div>
+            <div class="step">
+              <div class="step-h">The place</div>
+              <textarea id="au-desc" rows="5">A small apartment: polished wooden floors, a cat, a toddler, a bathroom with wet tiles, a 1 cm door threshold and a rug.</textarea>
+              <div class="presets" id="au-presets">
+                <button data-t="A small apartment: polished wooden floors, a cat, a toddler, a bathroom with wet tiles, a 1 cm door threshold and a rug.">Apartment</button>
+                <button data-t="A small office with polished concrete floors, a doormat at the entrance and people walking past who sometimes bump into things.">Office</button>
+                <button data-t="A school classroom: linoleum floor, children running between desks, backpacks on the floor and a gentle ramp at the door.">Classroom</button>
+              </div>
+            </div>
+          </div>
+          <div class="ws-foot"><button id="au-run" class="btn primary block">Run the audit</button></div>
+        </section>
+
+        <!-- PROTOCOL -->
+        <section class="ws" data-ws="protocol">
+          <div class="ws-body">
+            <div class="ws-head"><h1>Demonstration protocol</h1><p>The demonstration as a measurement: scripted pushes over fixed seeds, guided headset pushes, the captured push replayed, every run re-executed. Scripted and embodied results are reported separately.</p></div>
+            <div class="step">
+              <div class="step-h">Headset sessions<span class="step-hint">guided trials D and E</span></div>
+              <p class="hint">Make the guided trials in Live bench (in VR: the purple pads), then pick the session here. With no session, only the scripted blocks run.</p>
+              <div id="pt-sessions" class="pt-sessions"></div>
+            </div>
+            <div class="step">
+              <div class="step-h">Fixed conditions</div>
+              <div id="pt-conditions" class="small muted"></div>
+            </div>
+            <div class="step">
+              <div class="step-h">Reports</div>
+              <div id="pt-progress" class="progress"></div>
+              <div id="pt-reports"></div>
+            </div>
+          </div>
+          <div class="ws-foot"><button id="pt-run" class="btn primary block">Run the protocol</button></div>
+        </section>
+
+        <!-- POLICIES -->
+        <section class="ws" data-ws="policies">
+          <div class="ws-body">
+            <div class="ws-head"><h1>Policies &amp; suites</h1><p>Which policy is live, how each was made, the locked test suites and every verified knock-down.</p></div>
+            <div class="step"><div class="step-h">Policies</div><div id="pol-list"></div></div>
+            <div class="step"><div class="step-h">Locked suites</div><div id="suite-list"></div></div>
+            <div class="step"><div class="step-h">Failure library</div><div id="lib-list" class="lib"></div></div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- ============================================================ centre: the 3D stage -->
+      <section class="stage" id="stage">
+        <div id="viewport"></div>
+        <div class="hud">
+          <span id="mode" class="datamode">NO RUN LOADED</span>
+          <span id="hud-status" class="status s0">stable</span>
+          <span id="hud-t" class="hudpill">t 0.00 s</span>
+          <span id="hud-tilt" class="hudpill">tilt 0°</span>
+          <span id="hud-seed" class="hudpill"></span>
+        </div>
+        <div id="forcelabel" class="forcelabel"></div>
+        <div id="lab-a" class="actorlabel">A</div>
+        <div id="lab-b" class="actorlabel b">B</div>
+        <div id="empty" class="empty"><b>Microduck at rest.</b> Runs you start play back here, frame by frame from the physics engine. Drag to orbit, scroll to zoom.</div>
+        <div class="transport">
+          <button id="play" class="iconbtn" title="Play / pause (space)">▶</button>
+          <button id="xr-replay" class="iconbtn xr-replay" title="Watch this run in the headset (REPLAY: recorded physics, nothing live)" hidden>VR</button>
+          <div class="seg small speeds"><button data-s="0.25">¼×</button><button data-s="0.5">½×</button><button data-s="1" class="on">1×</button></div>
+          <canvas id="timeline" height="34"></canvas>
+          <span id="dur" class="mono small"></span>
+        </div>
+        <div id="attribution" class="credits"></div>
+      </section>
+
+      <!-- ============================================================ right: results (opens when there is something to show) -->
+      <aside class="results" id="results">
+        <div class="res-inner">
+          <div class="res-head">
+            <div class="res-kicker">Results</div>
+            <button id="res-close" class="iconbtn ghost" title="Hide results">×</button>
+          </div>
+          <div id="progress" class="progress"></div>
+          <div id="headline" class="headline"></div>
+          <div id="chart-box" class="chartbox"><canvas id="chart" height="180"></canvas><div id="chart-note" class="note"></div></div>
+          <div id="seedgrid" class="seedgrid"></div>
+          <div id="legend" class="legend"></div>
+          <div id="detail" class="detail"></div>
+          <div id="res-actions" class="res-actions"></div>
+          <details id="caveats" class="caveats"><summary>Proof level and caveats</summary><div></div></details>
+        </div>
+      </aside>
+    </main>
+
+    <dialog id="dlg" class="dlg">
+      <form method="dialog">
+        <h3 id="dlg-title"></h3>
+        <div id="dlg-body" class="dlg-body"></div>
+        <input id="dlg-input" />
+        <div class="dlg-actions"><button value="cancel" class="btn">Cancel</button><button id="dlg-ok" value="ok" class="btn primary">OK</button></div>
+      </form>
+    </dialog>
+    <dialog id="wide-dlg" class="dlg wide">
+      <form method="dialog">
+        <div class="wide-h"><h3 id="wide-title"></h3><button value="close" class="btn small">Close</button></div>
+        <div id="wide-body" class="dlg-body wide-body"></div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
